@@ -127,26 +127,30 @@ S.test('the EC11E stand-in keeps the Alps body and the owner-set viewer stem', (
   eq(r2(24.5 - p.shaft.max[1]), 2.5, 'the visible bare stem is shortened exactly 2.5 mm');
 });
 
-S.test('the YA13 stand-in carries its rot-180 clocking as geometry', () => {
-  /* agentpad13_case_v2.py v2.4 YA13 block: JS_FRAME_HALF 6.5 (13 x 13 frame),
-     "F.Fab bbox 9.3" west+north, "F.Fab bbox local -7.4" east+south, body top
-     11.1. cpl_translucent.csv JS1 = (69.710, -13.370, 180.0, top), and
-     contract_v4.json: "rot180 = 180deg-from-datasheet-datum clocking (pot
-     boxes face West+North)". The asymmetry IS the clocking, so it is baked
-     into the mesh — which is why the viewer must not bbox-centre this one. */
+S.test('the YA13 render is the drawing square plus rot-180 west/north pots', () => {
+  /* Manufacturer drawing CF-G04-J13-016: 13 x 13 central square, each pot
+     housing 9.5 wide and projecting to 9.3 from the stick axis, body top 11.
+     v5.8/CPL places JS1 at rotation 180 and contract_v4 says that installed
+     clocking puts the pot housings west+north. Separate named parts make it
+     impossible for the old circular dome/clover proxy to pass this test. */
   const p = partBoxes('assets/joystick_ya13.glb');
   const r2 = (v) => Math.round(v * 100) / 100;
-  for (const ax of [0, 2]) {
-    eq(r2(p.frame.min[ax]), -9.3, 'pot faces reach 9.3 from the stick');
-    eq(r2(p.frame.max[ax]), 7.4, 'the other two faces reach 7.4');
-    eq(r2(p.frame.max[ax] - p.frame.min[ax]), 16.7, 'overall 16.7 footprint');
-  }
-  ok(p.frame.min[0] + p.frame.max[0] < -1, 'the part must NOT be symmetric: 180deg clocking, west+north pots');
+  deep(Object.keys(p).sort(), ['frame', 'pot_north', 'pot_west', 'stick'],
+    'YA13 must contain only the dimensioned shell, two pots, and blade');
+  deep(p.frame.min.map(r2), [-6.5, 0, -6.5], '13 mm square shell minimum');
+  deep(p.frame.max.map(r2), [6.5, 11, 6.5], '13 mm square shell maximum');
+  deep(p.pot_west.min.map(r2), [-9.3, 0, -4.75], 'west pot minimum');
+  deep(p.pot_west.max.map(r2), [-6.5, 11, 4.75], 'west pot is 9.5 wide');
+  deep(p.pot_north.min.map(r2), [-4.75, 0, -9.3], 'north pot minimum');
+  deep(p.pot_north.max.map(r2), [4.75, 11, -6.5], 'north pot is 9.5 wide');
   eq(r2(p.frame.min[1]), 0, 'the frame sits on the PCB top face');
-  eq(r2(p.frame.max[1]), 11.0, 'body top, dome crown');
+  eq(r2(p.frame.max[1]), 11.0, 'dimensioned body top');
   /* The blade is the printed topper's mating feature. Its measured section is
      1.70 x 1.00 in stick_topper_v2_params; its tip remains +18.4 and the
      topper sockets over it from socket_mouth_z 14.4. */
+  eq(r2(p.stick.max[0] - p.stick.min[0]), 1.7, 'measured long blade axis');
+  eq(r2(p.stick.max[2] - p.stick.min[2]), 1.0, 'measured short blade axis');
+  eq(r2(p.stick.min[1]), 11.0, 'blade emerges at the body top');
   eq(r2(p.stick.max[1]), 18.4, 'blade tip = stick_topper_v2_params socket_roof_z');
   const blade = 14.4;                                     // socket_mouth_z
   ok(p.stick.min[1] < blade, 'the shank must emerge below the cap socket mouth');
@@ -163,8 +167,12 @@ S.test('the modules sit inside the plate openings they come up through', () => {
   // the bushing and the shaft are what actually pass THROUGH the plate
   ok(e.x + enc.shaft.max[0] < 21.025 && e.x + enc.shaft.min[0] > 7.025, 'encoder bushing inside the opening');
   ok(e.y + enc.shaft.max[2] < 19.0 && e.y + enc.shaft.min[2] > 6.0);
-  ok(s.x + js.frame.max[0] < 77.36 && s.x + js.frame.min[0] > 58.91, 'YA13 body inside the opening');
-  ok(s.y + js.frame.max[2] < 21.02 && s.y + js.frame.min[2] > 2.57);
+  for (const name of ['frame', 'pot_west', 'pot_north']) {
+    ok(s.x + js[name].max[0] < 77.36 && s.x + js[name].min[0] > 58.91,
+      `YA13 ${name} inside the opening in x`);
+    ok(s.y + js[name].max[2] < 21.02 && s.y + js[name].min[2] > 2.57,
+      `YA13 ${name} inside the opening in y`);
+  }
 });
 
 S.test('the stub board carries NO fake encoder or joystick body any more', () => {
@@ -503,6 +511,7 @@ S.test('ONE palette: every colourable part draws from the same list', () => {
     'the translucency defaults must cover the colourable parts, and only those');
   for (const [k, v] of Object.entries(d.translucent)) eq(typeof v, 'boolean', `${k}: not a boolean`);
   eq(d.translucent.band, true, 'the band starts see-through: that is what the LED band is for');
+  eq(d.translucent.caps, true, 'keycaps start translucent by owner direction');
   /* Lighting draws from the same list PLUS rainbow, which is not a finish. */
   ok(d.lighting === 'rainbow' || ids.has(d.lighting), `default lighting "${d.lighting}" is neither rainbow nor a palette id`);
 });
@@ -517,6 +526,7 @@ S.test('state gives every colourable part BOTH axes, and the LEDs their own bloc
   }
   eq(s.band.translucent, true);
   eq(s.tray.translucent, false);
+  eq(s.caps.translucent, true, 'the initial state carries the translucent keycap default');
   /* Round 4 moved the light switch out of Show and into its own section, and
      added the two modules to Show. `led` is no longer a view flag at all. */
   deep(Object.keys(s.view).sort(),

@@ -86,7 +86,7 @@
     { "id": "yellow",       "name": "Yellow",       "hex": "#D6B12A" },
     { "id": "purple",       "name": "Purple",       "hex": "#4B2A73" }
   ],
-  "_defaults": "One colour per colourable part, plus the translucency checkbox each one starts on. The band starts white AND translucent — that is the frosted look the LED band is for, and it is why rules.json suggests translucency only once you have turned it off.",
+  "_defaults": "One colour per colourable part, plus the translucency checkbox each one starts on. The band starts white AND translucent — that is the frosted look the LED band is for, and it is why rules.json suggests translucency only once you have turned it off. Keycaps also start translucent.",
   "defaults": {
     "band": "white",
     "tray": "black",
@@ -101,7 +101,7 @@
       "band": true,
       "tray": false,
       "plate": false,
-      "caps": false,
+      "caps": true,
       "switches": false,
       "toppers": false
     }
