@@ -8,8 +8,8 @@ the gate primitives used by BOTH v2 topper scripts:
 
 Run either with the khana python (has build123d):
 
-    /Users/yuanz/.local/share/uv/tools/cad-khana/bin/python encoder_knob_v2.py
-    /Users/yuanz/.local/share/uv/tools/cad-khana/bin/python stick_topper_v2.py
+    python encoder_knob_v2.py
+    python stick_topper_v2.py
 
 This module has a __main__ of its own that runs the frame-level gates (the
 collision law, the keycap chain cross-check and their negative controls) and

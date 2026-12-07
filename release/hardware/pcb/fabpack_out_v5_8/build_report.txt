@@ -1,6 +1,6 @@
 agentpad13 fab package — build report
 generated: 2026-08-24T15:10:30
-source board: /Users/yuanz/Documents/GitHub/work-loudest/hardware/pcb/v5_8.kicad_pcb
+source board: release/hardware/pcb/v5_8.kicad_pcb
 
 BARE PCB (identical for both SKUs)
   layers (2): F.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, Edge.Cuts, F.Paste, B.Paste

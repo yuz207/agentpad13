@@ -849,7 +849,7 @@ tray 0.051/76.88/90° (overhang area 63.2 -> 76.88, the new rail-skip edges;
 min_wall unchanged) — both the §8.7/§8.8 documented classes, slicer-preview
 before print.
 
-**Render inventory** (`/Users/yuanz/Desktop/v24_*.png`, extract-tessellate-
+**Render inventory** (`release/renders/v24_*.png`, extract-tessellate-
 render pipeline): `v24_assembled_iso` (full populated stack + lid-off
 top-down), `v24_side_elevations` (true ortho front x-z + side y-z of the
 complete assembly), `v24_section_controls` (encoder y=12.5 + joystick y=13.37,
@@ -884,7 +884,7 @@ socket-roof bridge overhangs, as with every family). Exports: 3 taper STLs
 (`stick_cap_taper_sock_{nom,p05,p10}.stl`); `stick_cap_params.json` gains the
 `taper` variant with its sweep params (default field UNCHANGED). Renders:
 `toppers/renders/stick_caps.png` re-rendered with the 4th (taper) row, plus
-`/Users/yuanz/Desktop/v25_cap_taper_vs_dome.png` (dome vs taper, side profile +
+`release/renders/v25_cap_taper_vs_dome.png` (dome vs taper, side profile +
 top, for the owner's look call). Band and all board/plate/fabpack files
 UNTOUCHED; the case model still consumes the default dome, so no khana rebuild.
 

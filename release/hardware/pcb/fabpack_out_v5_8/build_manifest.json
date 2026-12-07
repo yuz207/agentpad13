@@ -1,9 +1,9 @@
 {
   "generated": "2026-08-24T15:10:30",
-  "source_board": "/Users/yuanz/Documents/GitHub/work-loudest/hardware/pcb/v5_8.kicad_pcb",
+  "source_board": "release/hardware/pcb/v5_8.kicad_pcb",
   "stem": "v5_8",
-  "kicad_cli": "/Users/yuanz/Applications/KiCad.app/Contents/MacOS/kicad-cli",
-  "bom_final": "/Users/yuanz/Documents/GitHub/work-loudest/hardware/pcb/BOM-FINAL.csv",
+  "kicad_cli": "KiCad.app/Contents/MacOS/kicad-cli",
+  "bom_final": "hardware/pcb/BOM-FINAL.csv (development repository; not published)",
   "gerber_layers": [
     "F.Cu",
     "B.Cu",

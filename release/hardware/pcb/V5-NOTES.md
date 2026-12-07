@@ -305,7 +305,7 @@ P10 (battery-5): fabpack rebuilt from wH -> scratch fabpack_out_v5_5: CPL 89 (op
 P11 — **v5_5 BANKED** (2026-07-20): v5/hardware/pcb/v5_5.kicad_pcb md5 **27493b30f17de8cd568f9cdcb171f4a9** (+v5_5.kicad_pro md5 21155fc0f4eb6f798484edca0e04d403 = byte-identical to v5_4's, only-diff-was-filename-metadata verified). Banked-file DRC re-run: 0 errors / 0 unconnected. Lineage v5_4 md5 re-verified UNTOUCHED (8db3e8e...). Renders banked: v5_5_render_top/bottom.png (owner eyeball: shell slots AT the y=0 edge, pad row inboard = face out, 0.60 proud; grown 13.2 corner pours). OFFICIAL fabpack: v5/hardware/pcb/fabpack_out_v5_5/ — 17/17 PASS, ratsnest 0, gerbers_v5_5.zip; J1 CPL rows both SKUs = 42.1,-3.05,0.0,bottom (numeric twin of the render gate, per coordinator's recommended assert); BOMs byte-identical to v5_4 fabpack (same C165948). PCBWay swap set when order resumes: gerbers_v5_5 + BOTH cpl_*.csv. v5_5 = INTERNAL verified checkpoint per one-shot-v5 release plan; ORDER HOLD STANDS (owner sequence: YA13 pass -> caliper -> fabpack both SKUs -> orders). Deviations-from-brief register (all ledgered with arithmetic above): (1) coordinator's literal DM-lane/DP-hop step-2 was measured-infeasible; closed via full2-proven topologies + DP/CC2 re-dress inside the manifest family; (2) +1 GND stitch via (34,4.2); (3) 6 non-manifest dead-stub deletions (owner-ordered sweep, KiCad-dangling-confirmed); (4) "+5V W-pocket sliver" nonexistent on this lineage; (5) DM via-in-pad U4.4 (46.05,8.06) deliberate. J1 FIX COMPLETE.
 
 ## v5_6 — JS1 -> YA13 tilt-joystick footprint rev (2026-07-20, executor) — append-only phase ledger
-**Base:** v5/hardware/pcb/v5_5.kicad_pcb md5 `27493b30f17de8cd568f9cdcb171f4a9` (verified at load; matches P11 bank). Working copy = v5_6_work; base NEVER mutated. Tools: kicad-cli/pcbnew 9.0.9 (/Users/yuanz/Applications/KiCad.app).
+**Base:** v5/hardware/pcb/v5_5.kicad_pcb md5 `27493b30f17de8cd568f9cdcb171f4a9` (verified at load; matches P11 bank). Working copy = v5_6_work; base NEVER mutated. Tools: kicad-cli/pcbnew 9.0.9 (KiCad.app).
 **§1 spec-vs-ledger reconciliation (resolved, NOT a stop):** the JS1 SOURCING RECORD line "RGB_D16 and +5V untouched" (2026-07-19, scoped on the preliminary js1_pad_swap.png BEFORE the placement froze) is SUPERSEDED by the 2026-07-20 placement-study freeze in the brief. Empirical board proof (my authority per §2): RGB_D16 F.Cu diagonal (70.42,24.411)->(58.7497,12.7407) is the 45deg line y=x-46.009; perp distance to the frozen pot-W GND hole (61.46,15.87) = |61.46-15.87-46.009|/sqrt2 = 0.419/1.41421 = **0.296mm** = a trace centerline 0.296<0.9 (pad radius) INSIDE the GND pad => hard short (RGB_D16 != GND). The reroute is physically mandatory; ledger's preliminary "untouched" was simply pre-freeze. +5V confirmed untouched (all its copper x>=47.2, far east; zero JS1-region entries).
 **Datasheet check (C37323742, YA13-FL7.4-B5Ka(45-10)-R-Y06):** CIRCUIT diagram = wiper is the CENTER pin (VR1 pin2, VR2 pin2') of each 3-group -> HARD requirement MET (an end-pin wiper would be a stop; it is not). Datum: VR1 body SOUTH, VR2 body EAST; our West+North clocking = exactly 180deg-from-datum -> datum-VR1(S)->our-North, datum-VR2(E)->our-West, matches brief (pot-N=VR1=Y, pot-W=VR2=X). X/Y axis identity + 3V3-vs-GND end-pin polarity = FIRMWARE-TRIVIAL (180deg clocking inverts both axes' sense vs drawing; brief pre-flagged) -> POLARITY NOTE for firmware, NOT a stop. All wipers physically reach their assigned nets (no impossibility).
 **Base geometry (empirical, pcbnew read-back of v5_5):** old JS1 = JS1_PSP_slider_4pad_handsolder @ (70.675,12.5) rot0 F.Cu, 6 SMD pads (1=+3V3,2=JOY_X,3=GND,4=+3V3,5=JOY_Y,6=GND). Net codes: +3V3=2, JOY_X=17, JOY_Y=19, GND=13. R11.pad1=JOY_X @(65.99,22.5) B.Cu; R12.pad1=JOY_Y @(69.99,22.5) B.Cu. FB1 @(63.0,15.0) B.Cu (pad1 +3V3 (62.515,15.0), pad2 ADC_AVDD (63.485,15.0)); C9 @(65.3,14.5) B.Cu (pad1 ADC_AVDD (64.82,14.5), pad2 GND (65.78,14.5)). +3V3 spine kept = F.Cu (67.175,11.9625)->(55.905,11.9625). Design rules: clr 0.152, hole_clr 0.25, h2h 0.25, edge 0.2, min_via 0.5.
@@ -1638,7 +1638,7 @@ Method: copy private → public, then exactly 2 guarded string substitutions (ea
 exactly once, and asserted absent in the public form beforehand). Public md5
 `b9a9c5b7a197d6c192ee26c3c5382c7f` → **`8656aea34899dc6705628e95826aa658`**.
 
-Leak sweep on the written file: `/Users/yuanz` 0, `Loudest` 0, `work-loudest` 0, `PSP_slider` 0,
+Leak sweep on the written file: `/Users/<user>` 0, `Loudest` 0, `work-loudest` 0, `PSP_slider` 0,
 `PSP-Slider` 0, `3103` 0, `6193574` 0.
 
 Two things that look like leaks and are **not**, recorded so nobody "fixes" them:
@@ -2145,7 +2145,7 @@ A working toolchain was found on this host, so the build path was taken **and** 
 done on top of it:
 
 - `qmk` CLI 1.2.0 (`~/.local/bin/qmk`), `user.qmk_home` → the prior wave's
-  `~/.claude/jobs/8b1a462c/tmp/firmware-wave/vial-qmk` (complete checkout, all submodules present).
+  `<scratch>/firmware-wave/vial-qmk` (complete checkout, all submodules present).
 - Homebrew `arm-none-eabi-gcc` 16.1.0 is **broken on this host** (`fatal error: stdint.h: No such
   file or directory` — no newlib headers). The bundled Arm GNU Toolchain 15.2.Rel1 in the same
   firmware-wave dir works and is what the Rev-A prebuilts were made with.
@@ -2386,7 +2386,7 @@ the `max_brightness 105` budget arithmetic.
   `POLARITY-NOTE.md` wording (findings 5, 6) — those are unambiguous, but they sit in the release
   bundle, which this pass is barred from touching.
 - **No board, schematic, netlist, fabpack, case or release-bundle mutation.** No banked tree touched.
-- The prior wave's scratch build tree (`~/.claude/jobs/8b1a462c/…/vial-qmk`) was used to build and
+- The prior wave's scratch build tree (`<scratch>/…/vial-qmk`) was used to build and
   then **restored byte-identical**; `.build/` and the emitted UF2s were removed from it. Built
   artifacts and logs were kept only in this session's scratchpad.
 - **No push, no upload, no spending, no git commit.**
@@ -2476,7 +2476,7 @@ and explained in `firmware/sim/README.md`.)
 ### 3. Build — both keymaps, SERIAL, Arm GNU Toolchain 15.2.Rel1
 
 Toolchain exactly as the previous pass recorded: `qmk` CLI 1.2.0, `user.qmk_home` =
-`~/.claude/jobs/8b1a462c/tmp/firmware-wave/vial-qmk` (branch `vial`, `00fc4627cd`, `via_command_kb`
+`<scratch>/firmware-wave/vial-qmk` (branch `vial`, `00fc4627cd`, `via_command_kb`
 backport present — 3 hits in `quantum/via.c`), `arm-none-eabi-gcc (Arm GNU Toolchain 15.2.Rel1 (Build
 arm-15.86)) 15.2.1 20251203` from the bundled `arm-gnu-toolchain/` (Homebrew's 16.1.0 remains broken
 here), **no `-j`** (macOS GNU Make 3.81 rejects `--output-sync=target`).
@@ -2736,7 +2736,7 @@ satisfied: no unexpected artifact moved.
   `matrix_scan_kb()` deliberately does **not** repeat the pattern in a way that could double-fire:
   `matrix_scan_kb()`'s weak default is the only caller of `matrix_scan_user()`, so calling it there
   is correct.
-- Scratch build tree (`~/.claude/jobs/8b1a462c/tmp/firmware-wave/vial-qmk/keyboards/loudest_micro`)
+- Scratch build tree (`<scratch>/firmware-wave/vial-qmk/keyboards/loudest_micro`)
   was **left synced to the fixed working-tree sources**, with `.build/` and the emitted `.uf2`s
   removed — deliberately *not* restored to the stale pre-fix copy it was found in, because a
   build tree that silently rebuilds the ships-broken firmware is a landmine. The as-found copy is
@@ -3036,7 +3036,7 @@ Files edited: `firmware/loudest_micro/keyboard.json` (`$comment` only), `firmwar
   `firmware/sim/package.json`'s description still asserts *"the default --touch=board model FAILS on
   the current firmware by design"*, which the 2026-08-13 touch fix made false (the README half of that
   correction was done; the package.json half was missed).
-- Scratch build tree (`~/.claude/jobs/8b1a462c/tmp/firmware-wave/vial-qmk`) left **synced to the final
+- Scratch build tree (`<scratch>/firmware-wave/vial-qmk`) left **synced to the final
   working-tree sources**, `.build/` and all emitted `.uf2`s removed, only the core patch modified —
   same disposition as the previous entry, for the same reason.
 - **No git commit, no push, no upload, no spending, no remote.**
@@ -3385,7 +3385,7 @@ targets** (proved again here); `vial` records shipped bytes only.
 - **`firmware/check_pins_v4.py` header/banner left stale** ("Rev A (board v4_r27)") — third pass to
   flag it; it is a gate whose printed output is quoted verbatim in these ledgers, and it is not in
   this brief.
-- Scratch build tree (`~/.claude/jobs/8b1a462c/tmp/firmware-wave/vial-qmk`) left **synced to the final
+- Scratch build tree (`<scratch>/firmware-wave/vial-qmk`) left **synced to the final
   working-tree sources** (`diff -r` rc 0), `.build/` and all emitted `.uf2`s removed, only the core
   patch modified — the same disposition as the previous two entries, for the same reason.
 - **No git operation of any kind, no push, no upload, no spending, no remote.**
@@ -3422,9 +3422,9 @@ public mirror `agentpad13/` is **untouched** (next wave).
 
 The brief required finding how the 9-check self-verification was RUN in prior passes rather than
 inventing a new checker. **No script producing that output exists anywhere on disk.** Searched the
-whole repo and every `~/.claude/jobs/*/tmp` scratch tree for the literal check names
+whole repo and every scratch tree for the literal check names
 (`stats-count-rows`, `no-orphans`, `self-exclusion`): **zero hits.** The closest surviving artifact
-is `~/.claude/jobs/8b1a462c/tmp/relverify/check_manifest.py`, which performs the *same semantic
+is `<scratch>/relverify/check_manifest.py`, which performs the *same semantic
 checks* (row parse, existence, md5, bytes, strays, Stats-vs-rows, Stats-vs-disk, lineage) but prints
 prose and folds them differently — it is **not** the script that emitted the 9-line block.
 
@@ -3647,7 +3647,7 @@ RESULT: 9/9 checks PASS
 ```
 
 **Independent cross-check.** The surviving 2026-08-05 checker
-(`~/.claude/jobs/8b1a462c/tmp/relverify/check_manifest.py`), written by a different pass and not
+(`<scratch>/relverify/check_manifest.py`), written by a different pass and not
 touched here, was run against the finished bundle and corroborates every number: `parsed rows: 131`,
 `claimed stats: 131 files, 42261370 bytes`, `actual: 131 files on disk (excl MANIFEST), 42261370
 bytes summed from listed files`, `manifest table byte sum: 42261370`, and **zero** MISSING /

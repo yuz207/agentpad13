@@ -1,6 +1,6 @@
 """work-loudest v5 toppers — RENDER SHEETS for the v2 family.
 
-    /Users/yuanz/.local/share/uv/tools/cad-khana/bin/python render_toppers_v2.py
+    python render_toppers_v2.py
 
 Writes ./renders/toppers_v2_*.png.
 
