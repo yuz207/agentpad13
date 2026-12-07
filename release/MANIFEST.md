@@ -24,7 +24,7 @@ gate/printability outputs, case-model checks, and renders predate this output re
 only as legacy source/history or case-generator compatibility; they are **not** authority for these
 four files and the public release does not regenerate them.
 
-## Stats: 180 files, 53.9 MiB (56541433 bytes) (MANIFEST.md excluded)
+## Stats: 180 files, 53.9 MiB (56542111 bytes) (MANIFEST.md excluded)
 
 ### root
 
@@ -207,7 +207,7 @@ Experimental, untested v6 wireless design. Nothing here has been fabricated, fla
 
 | file | md5 | bytes | provenance |
 |---|---|---|---|
-| `hardware/v6_wireless/README.md` | `1b176b5662305877372ef05d2942bbb6` | 16334 | Stage: v6 builder guide (2026-12-07): what v6 is, the J2 changes from v5.8, known limits, ordering, printing, parts, harness order, magnet polarity, flashing and open test items. 2026-12-07: Flash section points to the firmware source in firmware/v6_wireless/. |
+| `hardware/v6_wireless/README.md` | `5e921cf1a0e3cce49b14d48635f56625` | 17012 | Stage: v6 builder guide (2026-12-07): what v6 is, the J2 changes from v5.8, known limits, ordering, printing, parts, harness order, magnet polarity, flashing and open test items. 2026-12-07: Flash section points to the firmware source in firmware/v6_wireless/. 2026-12-07: known limit added: the v6 RP2040 UF2s lack public commit 0caabba's TP_TOG touch-pad fix (QMK toolchain unavailable, so not rebuilt). |
 | `hardware/v6_wireless/firmware/SHA256SUMS` | `6b7ca74019a13b1da31c6f2914c07f0b` | 295 | Stage: SHA-256 sums for the three v6 firmware files, relative paths. Gate: `shasum -a 256 -c SHA256SUMS` 3/3 OK. |
 | `hardware/v6_wireless/firmware/agentpad13_v6_wireless.uf2` | `f534f5e885bbfec9ab2391bc5a7ddfc2` | 115200 | Stage: frozen v6 RP2040 Vial build (BUILD_ID 0x5809E0), copied byte-for-byte from the development build; SHA-256 2450322e…. v6 boards only. Never flashed on hardware. Source: firmware/v6_wireless/ on the v5.8 keyboard tree (see its BUILD.md); rebuild from the public tree not run. rp2040js on this file 2026-12-07: transport 14 + 8, whole-pad 33/33. |
 | `hardware/v6_wireless/firmware/agentpad13_v6_wireless_bc840.hex` | `a96121aced851d0b9e8a6dffdb1c2ba6` | 482588 | Stage: frozen v6 BC840 (nRF52840) Zephyr build, Intel HEX only (the debug ELF embeds build-host paths and is not published); SHA-256 dd8fdad9…. Never flashed on hardware. Source: firmware/v6_wireless/nrf52840/ (see its BUILD.md); rebuild from the public tree not run. |

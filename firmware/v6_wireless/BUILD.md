@@ -36,9 +36,18 @@ and `vial`, then restores the checkout. Outputs land in `rp2040/build/`:
 
 **Which keyboard tree.** By default the script builds on this repository's
 `firmware/loudest_micro/`. The published UF2s were built on 2026-08-31 from a development copy of
-that tree whose code is the same as the v5.8 release (tag `v5.8`); only comments differ. Since
-then, `loudest_micro.c` on `main` has gained the Direct OAI build guards and a touch-toggle
-change, so a build from `main` will not match the published files. To build on the v5.8 tree:
+that tree whose code is the same as the v5.8 release (tag `v5.8`); only comments differ.
+
+**The published UF2s lack public commit `0caabba`.** That commit, from the Direct OAI work, lets
+a `TP_TOG` mapped onto the touch pad through while touch is off (`keycode != TP_TOG` in
+`process_record_kb`). Without it, the published UF2s swallow that press: if you map `TP_TOG` onto
+the touch pad and turn touch off with it, the pad can't turn touch back on. Touch stays off until
+you press `TP_TOG` on another key or replug the pad. The default and Vial keymaps keep `TP_TOG` on
+layer 1's second key, so they are not affected. The only other change to `loudest_micro.c` since
+`v5.8` is Direct OAI work: `0caabba`'s build guards and `51c10fb`'s restructured calibration LED
+overlay. Read as code, neither changes the default or Vial builds; no build has confirmed this.
+A build from `main` therefore includes the fix and will not match the published files. To
+reproduce the published files instead, build on the v5.8 tree:
 
 ```sh
 mkdir -p /tmp/agentpad13-v5.8

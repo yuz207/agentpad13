@@ -70,43 +70,50 @@ Read these before you order anything.
    at 56/255, against v5.8's 105, so the pad plus the charging branch stays inside USB's 500 mA.
    It also turns the charging output on whenever a computer has configured the pad over USB, base
    or no base. On a v5.x pad that output pin goes straight to the expansion header.
-2. **The charging contact is live whenever the pad is plugged into a computer**, even with no base
+2. **The v6 RP2040 firmware lacks a touch-pad fix that the public source now has.** It was built
+   on the v5.8 keyboard code, before public commit `0caabba` stopped the pad swallowing its own
+   `TP_TOG` press. If you map `TP_TOG` onto the touch pad itself (in Vial, say) and use it to turn
+   touch off, touching the pad again does nothing; touch stays off until you press `TP_TOG` on
+   another key or unplug and replug the pad. The default keymaps keep `TP_TOG` on a key (layer 1,
+   second key), so they are not affected. Building from this repository's current source
+   includes the fix; see [`firmware/v6_wireless/BUILD.md`](../../../firmware/v6_wireless/BUILD.md).
+3. **The charging contact is live whenever the pad is plugged into a computer**, even with no base
    attached. That is contact P1 on the tray's connector half. U8 limits it to 110–150 mA and
    latches off on a sustained short.
-3. **USB-only shutoff is higher than v5.8.** With no base attached, v6 shuts off when the USB supply
+4. **USB-only shutoff is higher than v5.8.** With no base attached, v6 shuts off when the USB supply
    after the fuse falls to about 3.87 V (3.505–4.245 V worst case). v5.8 kept running down to
    about 3.4 V. Weak ports, hubs or cables that v5.8 tolerated may reset v6, and because the
    threshold has no hysteresis, a sagging supply may make it cycle on and off. The cause is the
    TPS2116 power selector: its threshold must stay below valid USB voltage even at its high
    corner, and its wide reference tolerance spreads that threshold across 3.505–4.245 V.
-4. **The base's 5 V output may latch off at power-up.** The AP22653A's minimum fault-blanking time
+5. **The base's 5 V output may latch off at power-up.** The AP22653A's minimum fault-blanking time
    is 2 ms. A first-order calculation puts a fully loaded startup at up to 2.75 ms, so it could
    trip the latch. This has not been measured.
-5. **Don't force a rotated seat.** The tray fits the base rotated 180 degrees, and the perimeter
+6. **Don't force a rotated seat.** The tray fits the base rotated 180 degrees, and the perimeter
    magnets are poled to push it off. If you force it with USB connected, the base still switches
    on and may back-feed about 0.54–0.70 A toward the pad's USB supply. The contact order keeps
    5 V off ground and off the logic pins, but this case has never been tested.
-6. **Two things are unverified:** whether the connector's own two magnets also repel a rotated
+7. **Two things are unverified:** whether the connector's own two magnets also repel a rotated
    seat, and whether the base shuts off cleanly when you lift the tray off while it runs on
    battery.
-7. **The base charges only from a computer.** The firmware turns charging on only after a computer
+8. **The base charges only from a computer.** The firmware turns charging on only after a computer
    has configured the pad over USB. The board can't tell what a plain wall charger offers, so it
    never charges from one.
-8. **The v6 tray is made for the v6 base.** It fills the four peg pockets, so the v5.8 riser,
+9. **The v6 tray is made for the v6 base.** It fills the four peg pockets, so the v5.8 riser,
    wedge and pedestal bases don't attach to it; for one of those, use the v5.8 tray. Its
    connector half also stands 1 mm below the tray's underside, so on a desk without the base the
    pad rests on the connector.
-9. **The auxiliary board needs 0.150 mm copper gaps.** Two IC land patterns, the boost converter
-   (U2) and the I2C isolator (U5), have 0.150 mm pad-to-pad gaps. That is just under the
-   runbook's 6/6 mil (0.152 mm) setting and inside PCBWay's published 4/4 mil capability. If
-   PCBWay's engineering review asks about them, they are intentional.
-10. **The BC840M-p is sourced by the assembler (turnkey).** It must be Engineering B silicon or
+10. **The auxiliary board needs 0.150 mm copper gaps.** Two IC land patterns, the boost converter
+    (U2) and the I2C isolator (U5), have 0.150 mm pad-to-pad gaps. That is just under the
+    runbook's 6/6 mil (0.152 mm) setting and inside PCBWay's published 4/4 mil capability. If
+    PCBWay's engineering review asks about them, they are intentional.
+11. **The BC840M-p is sourced by the assembler (turnkey).** It must be Engineering B silicon or
     later: on Engineering A silicon the battery-voltage input it relies on doesn't work.
-11. **The magnetic connector and the battery are unqualified generic parts.** The connector has no
+12. **The magnetic connector and the battery are unqualified generic parts.** The connector has no
     stable part number; the design treats it as 1 A per contact. The battery is specified, not a
     tested part. The auxiliary board's battery socket (J1) has pin 1 = pack +, pin 2 = GND, and
     hobby packs are not consistent, so check your pack's polarity before you plug it in.
-12. **Nothing has been fabricated, flashed or powered.** Battery drain with the base detached has
+13. **Nothing has been fabricated, flashed or powered.** Battery drain with the base detached has
     never been measured.
 
 ## Order the boards
