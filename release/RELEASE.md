@@ -5,7 +5,8 @@
 > selector, a TPS2553-1 protected charging switch, four resistors and four capacitors), and an
 > optional magnetic wedge base with an nRF52840 Bluetooth radio, a 1S battery, its charger and a
 > boost converter. It includes PCBWay order files for the main and auxiliary boards, three
-> printable parts and the v6 firmware. No v6 board has been fabricated, no v6 firmware flashed,
+> printable parts and the v6 firmware; the firmware source is in the repository's
+> `firmware/v6_wireless/`. No v6 board has been fabricated, no v6 firmware flashed,
 > and nothing powered. The design has passed CAD, layout and software checks only; its README
 > lists the known limits and what testers need to measure. **v5.8, below, remains the canonical,
 > recommended wired build, and none of its order, print or flash files changed.**

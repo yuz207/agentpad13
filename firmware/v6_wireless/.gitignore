@@ -1,0 +1,5 @@
+tests/build/
+rp2040/build/
+rp2040/build.via-patch.*
+nrf52840/build/
+nrf52840/emulation/build/

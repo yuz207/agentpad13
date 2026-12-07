@@ -31,6 +31,7 @@ release/            The bundle — everything you order, print or flash.
   firmware/           Flashable UF2s, BRING-UP.md, POLARITY-NOTE.md.
 configurator/       The published site and its consumption assets; current outputs are copied from development.
 firmware/           vial-qmk tree, simulations, conformance tests, BUILD.md.
+  v6_wireless/        Source of the experimental v6 firmware, with its own BUILD.md.
 docs/               The Raw HID protocol contract, and the design reviews.
 ```
 
@@ -103,11 +104,18 @@ backwards that is polarity, not calibration:
 Firmware source is in [`firmware/loudest_micro/`](firmware/loudest_micro/); the exact Vial/QMK
 build recipe and validation commands are in [`firmware/BUILD.md`](firmware/BUILD.md). The plain-QMK,
 byte-reproducible build is [`agentpad13_reference.uf2`](release/firmware/prebuilt/agentpad13_reference.uf2).
+The experimental v6 firmware's source and build note are in
+[`firmware/v6_wireless/`](firmware/v6_wireless/BUILD.md).
 
 ## Licensing
 
-- `release/hardware/` — **CERN-OHL-W-2.0** (PCB and case CAD).
+- `release/hardware/` — **CERN-OHL-W-2.0** (PCB and case CAD), except the v6
+  firmware binaries in `release/hardware/v6_wireless/firmware/`, which are built
+  from `firmware/v6_wireless/` and fall under its licenses below.
 - `firmware/` and `release/firmware/` — **GPL-2.0-or-later** (QMK/vial-qmk
   derivative), except `firmware/tests/conformance/protocol_oracle.py`, which is
-  **MIT**. Corresponding source for the prebuilt UF2s = this tree built against
-  [vial-qmk](https://github.com/vial-kb/vial-qmk) per `firmware/BUILD.md`.
+  **MIT**, and the nRF52840 application files in `firmware/v6_wireless/nrf52840/`
+  marked **Apache-2.0**. Corresponding source for the prebuilt UF2s = this tree built against
+  [vial-qmk](https://github.com/vial-kb/vial-qmk) per `firmware/BUILD.md`. For the
+  v6 UF2s and HEX it is `firmware/v6_wireless/`, built as its `BUILD.md` describes
+  on the keyboard tree at tag `v5.8`.

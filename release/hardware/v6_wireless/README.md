@@ -234,8 +234,9 @@ J4's VTREF only senses voltage; it does not power the module. Your fixture must 
 auxiliary board's J2.5 (`BASE_ATTACH_N`) and power the board from the battery or from 5 V on its
 J2.6 (`USB5_DOWN`).
 
-None of this has been run on hardware, and neither has Bluetooth pairing. The v6 firmware source
-is not in this repository.
+None of this has been run on hardware, and neither has Bluetooth pairing. The v6 firmware source,
+including a script that runs the steps above (`provision_bc840.sh`), is in
+[`../../../firmware/v6_wireless/`](../../../firmware/v6_wireless/BUILD.md).
 
 ## Known open items for testers
 

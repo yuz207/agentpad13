@@ -24,14 +24,14 @@ gate/printability outputs, case-model checks, and renders predate this output re
 only as legacy source/history or case-generator compatibility; they are **not** authority for these
 four files and the public release does not regenerate them.
 
-## Stats: 180 files, 53.9 MiB (56541238 bytes) (MANIFEST.md excluded)
+## Stats: 180 files, 53.9 MiB (56541433 bytes) (MANIFEST.md excluded)
 
 ### root
 
 | file | md5 | bytes | provenance |
 |---|---|---|---|
 | `HOW-TO-ORDER.md` | `04f2b51296aaeb1dd511d3393b8567c6` | 10241 | Stage: v5.8 public release documentation. Covers the Ø4.0 TP5 solder landing, factory-placed RE1, optional user-solder TP5 contact, Voron-style M3×4×5 tray inserts, current order files, and physical first-article caveats. 2026-12-07: links the test coupons in `hardware/case/v2/coupons/`. |
-| `RELEASE.md` | `50f42f9237f2cf21b5e96a547c3040a9` | 75457 | Stage: v5.8 public release documentation. Covers the Ø4.0 TP5 solder landing, factory-placed RE1, optional user-solder TP5 contact, Voron-style M3×4×5 tray inserts, current order files, and physical first-article caveats. 2026-12-07: v6.0 experimental wireless note and the list of other changes in this update added at the top; the v5.8 text below is unchanged. |
+| `RELEASE.md` | `ce864c0450651057a07bb480cabfc921` | 75527 | Stage: v5.8 public release documentation. Covers the Ø4.0 TP5 solder landing, factory-placed RE1, optional user-solder TP5 contact, Voron-style M3×4×5 tray inserts, current order files, and physical first-article caveats. 2026-12-07: v6.0 experimental wireless note and the list of other changes in this update added at the top; the v5.8 text below is unchanged. 2026-12-07: v6 note points to the firmware source in firmware/v6_wireless/. |
 
 ### firmware
 
@@ -207,11 +207,11 @@ Experimental, untested v6 wireless design. Nothing here has been fabricated, fla
 
 | file | md5 | bytes | provenance |
 |---|---|---|---|
-| `hardware/v6_wireless/README.md` | `4ff1601d9c05b2d59f7ed127180b65c8` | 16209 | Stage: v6 builder guide (2026-12-07): what v6 is, the J2 changes from v5.8, known limits, ordering, printing, parts, harness order, magnet polarity, flashing and open test items. |
+| `hardware/v6_wireless/README.md` | `1b176b5662305877372ef05d2942bbb6` | 16334 | Stage: v6 builder guide (2026-12-07): what v6 is, the J2 changes from v5.8, known limits, ordering, printing, parts, harness order, magnet polarity, flashing and open test items. 2026-12-07: Flash section points to the firmware source in firmware/v6_wireless/. |
 | `hardware/v6_wireless/firmware/SHA256SUMS` | `6b7ca74019a13b1da31c6f2914c07f0b` | 295 | Stage: SHA-256 sums for the three v6 firmware files, relative paths. Gate: `shasum -a 256 -c SHA256SUMS` 3/3 OK. |
-| `hardware/v6_wireless/firmware/agentpad13_v6_wireless.uf2` | `f534f5e885bbfec9ab2391bc5a7ddfc2` | 115200 | Stage: frozen v6 RP2040 Vial build (BUILD_ID 0x5809E0), copied byte-for-byte from the development build; SHA-256 2450322e…. v6 boards only. Never flashed on hardware. |
-| `hardware/v6_wireless/firmware/agentpad13_v6_wireless_bc840.hex` | `a96121aced851d0b9e8a6dffdb1c2ba6` | 482588 | Stage: frozen v6 BC840 (nRF52840) Zephyr build, Intel HEX only (the debug ELF embeds build-host paths and is not published); SHA-256 dd8fdad9…. Never flashed on hardware. |
-| `hardware/v6_wireless/firmware/agentpad13_v6_wireless_reference.uf2` | `6cd7979a3d9497b75b206469d59bcbdd` | 99840 | Stage: frozen v6 RP2040 plain-QMK default build, copied byte-for-byte from the development build; SHA-256 b98e12aa…. v6 boards only. Never flashed on hardware. |
+| `hardware/v6_wireless/firmware/agentpad13_v6_wireless.uf2` | `f534f5e885bbfec9ab2391bc5a7ddfc2` | 115200 | Stage: frozen v6 RP2040 Vial build (BUILD_ID 0x5809E0), copied byte-for-byte from the development build; SHA-256 2450322e…. v6 boards only. Never flashed on hardware. Source: firmware/v6_wireless/ on the v5.8 keyboard tree (see its BUILD.md); rebuild from the public tree not run. rp2040js on this file 2026-12-07: transport 14 + 8, whole-pad 33/33. |
+| `hardware/v6_wireless/firmware/agentpad13_v6_wireless_bc840.hex` | `a96121aced851d0b9e8a6dffdb1c2ba6` | 482588 | Stage: frozen v6 BC840 (nRF52840) Zephyr build, Intel HEX only (the debug ELF embeds build-host paths and is not published); SHA-256 dd8fdad9…. Never flashed on hardware. Source: firmware/v6_wireless/nrf52840/ (see its BUILD.md); rebuild from the public tree not run. |
+| `hardware/v6_wireless/firmware/agentpad13_v6_wireless_reference.uf2` | `6cd7979a3d9497b75b206469d59bcbdd` | 99840 | Stage: frozen v6 RP2040 plain-QMK default build, copied byte-for-byte from the development build; SHA-256 b98e12aa…. v6 boards only. Never flashed on hardware. Source: firmware/v6_wireless/ on the v5.8 keyboard tree (see its BUILD.md); rebuild from the public tree not run. rp2040js on this file 2026-12-07: transport 14 + 8, whole-pad 33/33. |
 | `hardware/v6_wireless/mechanical/BOM.csv` | `93a5773d10002e65f67bb5ef93567ac2` | 2587 | Stage: v6 base mechanical bill of materials, verbatim from the development tree: battery, connector pair, harness contact order, magnet polarity, inserts and screws. |
 | `hardware/v6_wireless/mechanical/README.md` | `3056ba7dd036ef4e2ec0312b3b8f13e7` | 8564 | Stage: v6 base mechanical design notes. Development copy with internal file references replaced by published paths and the CAD section rewritten to describe what is published. |
 | `hardware/v6_wireless/mechanical/stl/agentpad13_v6_body.stl` | `2038bc5eaae42a32a56ead27aa4cdf4b` | 465084 | Stage: v6 base body, assembled physical frame, byte-identical to the development export. Gate: watertight, 0 non-manifold edges; 91.6 × 107.4 × 24.49 mm. Not yet printed. |

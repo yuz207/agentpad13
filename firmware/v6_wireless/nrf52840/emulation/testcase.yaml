@@ -1,0 +1,12 @@
+tests:
+  agentpad13.v6.firmware:
+    extra_args:
+      - EXTRA_CFLAGS=-Wno-error=unterminated-string-initialization
+      - EXTRA_LDFLAGS=-Wl,--no-warn-rwx-segments
+    platform_allow:
+      - qemu_cortex_m3
+    integration_platforms:
+      - qemu_cortex_m3
+    tags:
+      - firmware
+      - wireless

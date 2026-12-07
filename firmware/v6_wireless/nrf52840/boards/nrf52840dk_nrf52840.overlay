@@ -1,0 +1,60 @@
+#include <zephyr/dt-bindings/adc/nrf-saadc.h>
+#include <zephyr/dt-bindings/pinctrl/nrf-pinctrl.h>
+#include <zephyr/dt-bindings/regulator/nrf5x.h>
+
+/ {
+    zephyr,user {
+        io-channels = <&adc 0>;
+    };
+};
+
+&uart0 { status = "disabled"; };
+&usbd { status = "disabled"; };
+&qspi { status = "disabled"; };
+&spi3 { status = "disabled"; };
+
+/* The DK reserves P0.06 for board hardware; BC840 uses it as PWR_EN. */
+&gpio0 { /delete-property/ gpio-reserved-ranges; };
+
+&pinctrl {
+    i2c0_default: i2c0_default {
+        group1 {
+            psels = <NRF_PSEL(TWIS_SDA, 0, 26)>,
+                    <NRF_PSEL(TWIS_SCL, 0, 27)>;
+            bias-pull-up;
+        };
+    };
+    i2c0_sleep: i2c0_sleep {
+        group1 {
+            psels = <NRF_PSEL(TWIS_SDA, 0, 26)>,
+                    <NRF_PSEL(TWIS_SCL, 0, 27)>;
+            low-power-enable;
+        };
+    };
+};
+
+&i2c0 {
+    compatible = "nordic,nrf-twis";
+    pinctrl-0 = <&i2c0_default>;
+    pinctrl-1 = <&i2c0_sleep>;
+    pinctrl-names = "default", "sleep";
+    status = "okay";
+};
+
+&adc {
+    #address-cells = <1>;
+    #size-cells = <0>;
+    status = "okay";
+    channel@0 {
+        reg = <0>;
+        zephyr,gain = "ADC_GAIN_1_2";
+        zephyr,reference = "ADC_REF_INTERNAL";
+        zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_MICROSECONDS, 40)>;
+        zephyr,input-positive = <NRF_SAADC_VDDHDIV5>;
+        zephyr,resolution = <12>;
+    };
+};
+
+&uicr { gpio-as-nreset; };
+&reg0 { status = "okay"; };
+&reg1 { regulator-initial-mode = <NRF5X_REG_MODE_DCDC>; };
