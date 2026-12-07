@@ -14,7 +14,7 @@
 | Folder | Contents |
 |---|---|
 | [`pcb/`](pcb/README-UPLOAD.md) | PCBWay turnkey order files for the main board (two variants) and the auxiliary board, and the order runbook |
-| [`mechanical/`](mechanical/README.md) | The three printable parts (base body, cap, v6 tray), the base bill of materials and the base design notes |
+| [`mechanical/`](mechanical/README.md) | The three printable parts (base body, cap, v6 tray), the base bill of materials, the CAD parameters and the base design notes |
 | [`firmware/`](firmware/SHA256SUMS) | Two v6 RP2040 UF2s, the base radio's `.hex`, and their SHA-256 sums |
 
 ## What v6 is

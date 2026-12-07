@@ -189,7 +189,10 @@ cap and the v6 tray. They are exported in the physical frame above, not in a
 print orientation. The battery, auxiliary-board, connector-half and magnet
 models used for the fit checks are references, not prints, and are not
 published here. The parametric build123d source that generates them is in the
-development repository.
+development repository. Its dimensions and positions, including the connector's
+`center_xy` and the cap screw centres, are in
+[`params/agentpad13_v6_wireless_base_params.json`](params/agentpad13_v6_wireless_base_params.json),
+the parameter file that `BOM.csv` refers to.
 
 That build checks part validity, battery/PCB/connector clearances, exact wedge
 dimensions, the published 1.0 mm connector working stroke, cap edge ligament

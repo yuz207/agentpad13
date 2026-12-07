@@ -103,8 +103,9 @@ backwards that is polarity, not calibration:
 [`release/firmware/POLARITY-NOTE.md`](release/firmware/POLARITY-NOTE.md).
 
 Firmware source is in [`firmware/loudest_micro/`](firmware/loudest_micro/); the exact Vial/QMK
-build recipe and validation commands are in [`firmware/BUILD.md`](firmware/BUILD.md). The plain-QMK,
-byte-reproducible build is [`agentpad13_reference.uf2`](release/firmware/prebuilt/agentpad13_reference.uf2).
+build recipe and validation commands are in [`firmware/BUILD.md`](firmware/BUILD.md). The plain-QMK
+build is [`agentpad13_reference.uf2`](release/firmware/prebuilt/agentpad13_reference.uf2), byte-reproducible
+from the keyboard code at tag `v5.8`; a build from current `main` includes `0caabba` and differs.
 The experimental v6 firmware's source and build note are in
 [`firmware/v6_wireless/`](firmware/v6_wireless/BUILD.md).
 

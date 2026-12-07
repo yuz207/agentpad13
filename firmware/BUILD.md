@@ -104,7 +104,7 @@ Both drop a `.uf2` in the vial-qmk root. Prebuilt copies live in
 | build | emits | ships as |
 |---|---|---|
 | `-km vial` | `loudest_micro_vial.uf2` | **`release/firmware/prebuilt/agentpad13.uf2`** — the one users want |
-| `-km default` | `loudest_micro_default.uf2` | **`release/firmware/prebuilt/agentpad13_reference.uf2`** — the byte-reproducible reference |
+| `-km default` | `loudest_micro_default.uf2` | **`release/firmware/prebuilt/agentpad13_reference.uf2`** — the byte-reproducible reference for the keyboard code at tag `v5.8` (a build from current `main` includes `0caabba` and differs) |
 
 ### 3.1 Validate
 
