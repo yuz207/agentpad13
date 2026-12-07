@@ -91,13 +91,16 @@ Read these before you order anything.
    is 2 ms. A first-order calculation puts a fully loaded startup at up to 2.75 ms, so it could
    trip the latch. This has not been measured.
 6. **A rotated seat can't mate.** The tray still fits on the base rotated 180 degrees, but the
-   connector sits off-centre, so its contacts land 7.3 mm from the nearest mating contact, and the
-   perimeter magnets are poled to push the tray off. The contact order is a second layer: it keeps
-   the connector itself from putting 5 V on ground or a logic pin. It does not protect the
-   boards' J2 solder pads, which is why the continuity check below is mandatory.
-7. **Two things are unverified:** whether the connector's own two magnets also repel a rotated
-   seat, and whether the base shuts off cleanly when you lift the tray off while it runs on
-   battery.
+   connector sits off-centre at (16.5, −13), so its spring plungers land on bare tray plastic
+   35.6 mm from the nearest target. The perimeter magnets are poled so a rotated seat meets two
+   repelling pairs. The contact order is a second layer: it keeps the connector itself from
+   putting 5 V on ground or a logic pin. It does not protect the boards' J2 solder pads, which is
+   why the continuity checks below are mandatory.
+7. **Two things are unverified.** The first is how a rotated seat feels. The two repelling magnet
+   pairs should push the tray off, but no force has been measured, and a rotated pad rests tilted
+   on the spring housing and plungers. The connector's own magnets play no part: rotated, they are
+   at least 33 mm apart. The second is whether the base shuts off cleanly when you lift the tray
+   off while it runs on battery.
 8. **The base charges only from a computer.** The firmware turns charging on only after a computer
    has configured the pad over USB. The board can't tell what a plain wall charger offers, so it
    never charges from one.
@@ -125,6 +128,10 @@ Read these before you order anything.
 15. **Keep the contact faces clean.** The magnets attract steel debris. A conductive bridge
     across P5–P6 of the detached base joins `BASE_ATTACH_N` to `BASE5_IN`, so the base keeps
     waking up and drains its battery while it sits on the desk.
+16. **Bluetooth range may be reduced.** Fanstel recommends keeping all external metal at least
+    30 mm from the antenna. Every metal part the base places meets that, but the auxiliary
+    board's own H2 screw (12.7 mm) and the battery pouch (21.5 mm) can't move further away. They
+    are accepted for this experimental release and covered by the range test (open item 13).
 
 ## Order the boards
 
@@ -162,11 +169,13 @@ Follow [`pcb/README-UPLOAD.md`](pcb/README-UPLOAD.md). In short:
 From [`mechanical/BOM.csv`](mechanical/BOM.csv):
 
 - 1 × protected two-wire 1S 103450 pouch cell: at least 2000 mAh, 4.2 V charge, JST PH 2-pin,
-  0–45 °C charge range, at least 2 A through its protection circuit, leads and connector
+  0–45 °C charge range, at least 2 A through its protection circuit, leads and connector. Its
+  leads must leave the pack's −X short face, toward the PH2 connector.
 - 1 × no-ear six-pin magnetic pogo connector pair, 2.54 mm pitch, 29.1 × 5.1 mm. The design is
   based on AliExpress product 1005009322755856; there is no stable part number.
 - 12 × insulated wires: six for the base harness and six for the tray harness (lengths under
   [Wire the harnesses](#wire-the-harnesses))
+- 6 × heat-shrink sleeves, one over each tray-side tail joint, covering the tail tip (mandatory)
 - 8 × 6 × 2 mm disc magnets, axially magnetized, N45 or better (four opposing pairs)
 - 4 × M2 × 3.0 heat-set inserts (CNC Kitchen TC-M2x3.0) for the cap
 - 4 × M2 cap screws, length to suit. The cap's counterbores are 4.2 mm wide and 2.1 mm deep.
@@ -177,6 +186,7 @@ Also needed, though not in that BOM:
 
 - 1 × TDK B57861S0103F045 10 kΩ NTC thermistor (TH1). PCBWay leaves it off the auxiliary board;
   you solder it to the two TH1 pads and bond the bead to the broad face of the pouch.
+- Epoxy or CA glue to bond the magnets in their pockets.
 - A Tag-Connect TC2030-IDC-NL cable and an SWD probe that works with Nordic's `nrfjprog`, for
   the base radio (see Flash).
 
@@ -194,20 +204,26 @@ rear contact (the USB edge) and P6 the near contact (the user edge).
 | P5 | J2.5 GND | J2.5 `BASE_ATTACH_N` |
 | P6 (near) | J2.8 `BASE5_IN` | J2.8 `BASE5_IN` |
 
-- **Mark P1 at both ends of both leads.** On the auxiliary board, the silkscreen dot and the
-  square pad mark J2.2 (P2, GND), not P1. P1 is J2.6.
-- **Lengths.** Base lead: cut each wire to its straight-line run plus about 15 mm of slack. The
-  runs are P1 11.0, P2 9.2, P3 10.5, P4 14.2, P5 16.3 and P6 20.9 mm, so the wires are about
-  25–36 mm. Tray lead: the straight-line runs are P1 20.6, P2 16.6, P3 19.9, P4 23.2, P5 26.6
-  and P6 33.0 mm. Cut them at first fit, with enough slack to lift the main board off its
-  supports.
+- **Mark P1 at both ends of both leads.** The auxiliary board has no silkscreen marking at J2;
+  only the square pad marks it, and that pad is J2.2 (P2, GND), not P1. P1 is J2.6.
+- **Cut lengths.** Base lead: P1 36, P2 34, P3 37, P4 38, P5 42 and P6 45 mm (the straight-line
+  run from the board pads plus 15 mm of slack). Tray lead: P1 57, P2 49, P3 53, P4 56, P5 60 and
+  P6 68 mm (the run plus 20 mm, to route around the H5 support boss between the socket rows and
+  to lift the main board off its supports).
 - The tray lead goes on the underside of the main board's J2 pads. J2.1 and J2.7 stay off it.
   The optional OLED uses the top side of pins 1–4.
 - The spring half of the connector goes in the cap and the flat half in the tray. Bond both at
   the heights given in [`mechanical/README.md`](mechanical/README.md): the flat half's face sits
   0.3 mm inside the tray's underside and must never stand proud of it.
-- Nobody knows the purchased connector's tail and magnet-post lengths yet. Above each hole in the
-  tray there is 3.59 mm of clear height to the main board's underside, so trim them to fit.
+- **Sleeve every tray-side tail joint with heat-shrink that covers the tail tip.** This is
+  mandatory. The P4 (SCL) tail sits directly under SW11's ground pad, where the hotswap socket's
+  metal tab is soldered, and the P3 (SDA) hole edge is 1.24 mm from it. A bare tail tip there
+  would short I2C to ground.
+- Nobody knows the purchased connector's tail and magnet-post lengths yet. Above each hole the
+  tray floor is 3.59 mm below the main board's underside, less SW11's tab over the P4 tail. The
+  side-peg holes for 5-pin switches are 0.57 mm from the P6 tail hole (SW11) and 0.45 mm from a
+  magnet-post hole (SW7). Trim tails and posts so every sleeved joint clears the board, the
+  socket tab and the switch pegs.
 
 ## Check before the first attach (mandatory)
 
@@ -219,6 +235,8 @@ before the tray first touches the base, check both boards with a multimeter:
 2. No continuity between each 5 V pad (J2.6 and J2.8 on each board) and GND (main J2.2 and J2.5;
    auxiliary J2.2).
 3. Look at both connector faces: no solder, flux or wire-strand bridges between contacts.
+4. After the main board is seated in the tray over the connector tails: no continuity from main
+   J2.3 (SDA) to GND or from main J2.4 (SCL) to GND.
 
 ## Magnet polarity
 
@@ -227,15 +245,17 @@ Set each magnet with the stated pole facing the mating plane (coordinates in mm,
 
 | Position | Tray | Cap |
 |---|---|---|
-| (−32, −28) | N | S |
+| (32, −28) | N | S |
 | (0, −40) | N | S |
-| (−32, 28) | S | N |
 | (32, 28) | S | N |
+| (−32, 28) | S | N |
 
-A correct seat attracts all four pairs. Seated rotated 180 degrees, the two diagonal positions
-meet N to N and S to S and push the tray off. **Check every pair with a pole finder before you
-close the cap.** Also hold the two connector halves face to face rotated 180 degrees and note
-whether their own magnets repel; nobody has checked that yet.
+A correct seat attracts all four pairs. Seated rotated 180 degrees, only the two diagonal
+positions meet, N to N and S to S; how hard they push is unverified. **Check every pair with a pole
+finder, then bond every magnet, tray and cap, in its pocket with epoxy or CA before final
+assembly.** The tray pockets open toward the main board's underside, so a loose magnet would
+rattle under live pads. At incoming inspection, also record the connector's tail and post lengths,
+and whether its own two magnets repel when the halves are held face to face rotated 180 degrees.
 
 ## Flash
 
@@ -301,9 +321,9 @@ Every one of these needs assembled hardware. None has been measured.
    transition.
 8. With no base attached, sweep the USB receptacle from 4.6 V down to 3.4 V at 100, 330 and
    500 mA, and record where the board drops out and whether it cycles.
-9. Seat the tray rotated 180 degrees: confirm the magnets push it off and that no contact
-   touches. Lift the tray from each end while running on battery and confirm the base shuts off
-   cleanly.
+9. Seat the tray rotated 180 degrees: confirm that no contact touches, and record how hard the
+   magnets push it off. Lift the tray from each end while running on battery and confirm the base
+   shuts off cleanly.
 10. Attaching and detaching: contact bounce, overshoot and latch recovery when the base mates with
     USB live; continuity through compression, misalignment and repeated mating; and, once
     detached, battery drain, leakage and radio-rail discharge.
@@ -314,9 +334,13 @@ Every one of these needs assembled hardware. None has been measured.
     requirement.
 12. The purchased connector pair: housing and tail geometry, pitch, polarity, 1.0 mm stroke,
     retention, seating, contact resistance and temperature rise at 1 A per contact.
-13. Bluetooth range and signal strength, assembled. The connector's magnets sit about 24.9 mm from
-    the antenna, under Fanstel's 30 mm ideal clearance.
-14. The exact battery's drawing, lead exit and PH2 polarity against the 54 × 36 × 11 mm cradle.
+13. Bluetooth range and signal strength, assembled. Fanstel's data sheet says: "For the best
+    Bluetooth range performance, keep all external metal at least 30mm from the antenna area."
+    Every metal part the base places is at least 30.686 mm away. Two fixed items are closer: the
+    auxiliary board's own H2 M2 screw (12.7 mm) and the battery pouch (21.5 mm). They may reduce
+    range; they are accepted for this experimental release, and this test covers them.
+14. The exact battery's drawing, lead exit (at the pack's −X end) and PH2 polarity against the
+    54 × 36 × 11 mm cradle.
 15. First prints: connector pocket and tail access, cap fit, insert pilots and magnet pockets.
 16. ESD testing of the detached connector halves and the mating edge.
 

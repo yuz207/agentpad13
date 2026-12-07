@@ -41,7 +41,7 @@
     "support_ledge_width": 2.0,
     "support_ledge_thickness": 1.5,
     "screw_thread": "M2",
-    "screw_centers": [[-37.0, -44.0], [0.0, -47.0], [-37.0, 8.0], [37.0, 44.0]],
+    "screw_centers": [[37.0, -44.0], [0.0, -47.0], [37.0, 8.0], [-37.0, 44.0]],
     "screw_clearance_d": 2.3,
     "head_counterbore_d": 4.2,
     "head_counterbore_depth": 2.1,
@@ -49,29 +49,36 @@
     "insert_length": 3.0,
     "insert_od": 3.6,
     "insert_pilot_d": 3.2,
-    "insert_boss_d": 7.0
+    "insert_boss_d": 7.0,
+    "screw_centers_reason": "mirror about X = 0 of the earlier set: the near-centre screw stays clear of the antenna and (37, 8) stays clear of the battery",
+    "inversion_stops": {
+      "x": [22.0, -2.0],
+      "y": 30.0,
+      "size": [10.0, 8.0]
+    }
   },
   "battery": {
     "family": "protected 103450 1S pouch with PH2",
     "envelope_x": 54.0,
     "envelope_y": 36.0,
     "envelope_z": 11.0,
-    "center_x": -10.0,
+    "center_x": 10.0,
     "projected_near_y": 12.0,
     "projected_far_y": 48.0,
     "pad_normal": 1.0,
-    "keeper_clearance": 1.0
+    "keeper_clearance": 1.0,
+    "lead_end": "-X short face, toward the PH2 corridor"
   },
   "aux_pcb": {
-    "outline_x": 50.0,
-    "outline_y": 25.0,
-    "overall_bbox_y": 31.0,
-    "near_extension_y": 6.0,
-    "thickness": 1.6,
-    "local_origin_physical_x": -8.0,
-    "local_origin_projected_y": -14.378,
+    "source": "the final auxiliary-board KiCad file, read by an extraction step in the development repository; outline, holes, footprints, pads and the antenna rule area are not transcribed here",
     "component_side": "toward cap",
     "plane": "parallel to desk plane",
+    "placement": {
+      "transform": "desk-plane u = u0 - kx, v = v0 + ky from raw KiCad mm; board underside at normal floor_normal + underside_clearance_normal. This is a 180-degree rotation of the board's top view (Gerber X = kx, Y = -ky), so the KiCad -Y antenna edge faces the near/user edge and the board is not mirrored",
+      "u0": 8.0,
+      "origin_projected_y": -14.378,
+      "reason": "the real board is the earlier hand-transcribed model mirrored, so the whole base interior is mirrored about X = 0: aux board, battery, cap screws, perimeter magnets with their poles and the cap inversion stops flip together and every earlier internal clearance carries over"
+    },
     "underside_clearance_normal": 2.0,
     "standoff_boss_d": 5.5,
     "thread_forming_pilot_d": 1.7,
@@ -79,16 +86,13 @@
     "screw": "M2 x 4 thread-forming for plastics",
     "screw_length": 4.0,
     "pilot_tip_clearance": 0.3,
-    "mount_holes_local": [[3.0, 3.0], [47.0, 22.0]],
-    "mount_hole_d": 2.4,
-    "antenna_edge": "-Y/near/user",
-    "ph2_origin_local": [34.0, 19.9],
-    "ph2_rotation_deg": 0.0,
-    "ph2_mouth": "+Y toward battery",
-    "max_component_height": 5.5,
-    "strain_relief_holes_local": [[4.7, 14.4], [11.3, 14.4]],
-    "strain_relief_hole_d": 1.5,
-    "status": "mechanically_frozen_with_router"
+    "screw_head_d": 4.0,
+    "screw_head_h": 1.6,
+    "screw_head_basis": "ISO 7045 M2 pan-head maximum envelope (dk 4.0, k 1.6); no ISO 7045 drawing or screw model is on disk",
+    "screw_head_status": "UNVERIFIED",
+    "ph2_corridor_length": 15.0,
+    "ph2_corridor_basis": "reserved plug and lead allowance in front of the PH2 mouth; not a data-sheet dimension",
+    "status": "placement derived from the routed board"
   },
   "magnetic_connector": {
     "description": "generic no-ear six-pin 2.54 mm magnetic pogo connector pair",
@@ -121,15 +125,15 @@
     "spring_half_location": "base cap",
     "flat_half_location": "tray",
     "long_axis": "physical Y front-to-back",
-    "center_xy": [0.0, -10.0],
-    "center_reason": "off the 180-degree rotation centre so a rotated seat cannot mate; pocket ends 2.0 mm short of the H5 PCB support boss at (0, 8.75)",
-    "base_harness_straight_run_mm": {"P1": 11.0, "P2": 9.2, "P3": 10.5, "P4": 14.2, "P5": 16.3, "P6": 20.9},
-    "base_harness_service_slack_mm": 15.0,
-    "tray_harness_straight_run_mm": {"P1": 20.6, "P2": 16.6, "P3": 19.9, "P4": 23.2, "P5": 26.6, "P6": 33.0},
-    "harness_length_basis": "straight-line pad-to-tail distances at this center_xy (aux J2 pads to spring-half tails; main J2 bottom pads to flat-half tails at the tray floor top); final lengths are set at first-article fit",
+    "center_xy": [16.5, -13.0],
+    "center_reason": "between the SW7/SW11 and SW8/SW12 socket columns: every tail and post hole keeps the required plan margin to live main-board pads, the connector magnets stay at least 30 mm from the antenna courtyard, and a rotated seat lands far from every target",
     "pin_order": ["P1 (+Y rear) J2.6 USB5_DOWN", "P2 J2.2 GND", "P3 J2.3 SDA", "P4 J2.4 SCL", "P5 J2.5 GND (tray) / BASE_ATTACH_N (base)", "P6 (-Y near) J2.8 BASE5_IN"],
-    "pin_order_reason": "off-centre placement already keeps a 180-degree-rotated seat 7.3 mm from any mating contact; as a second layer, this order would only join 5 V outputs to each other, 5 V inputs to each other, grounds to ground/attach and SDA to SCL, so 5 V never meets ground or a logic pin",
-    "accessibility_status": "flat half recessed 0.3 mm into the tray underside so the pad sits flat on its own; detached base shows the spring housing 0.3 mm and its plungers 1.3 mm above the cap; IEC-style ESD test remains"
+    "pin_order_reason": "the off-centre placement already keeps a 180-degree-rotated seat far from every target; as a second layer, this order would only join 5 V outputs to each other, 5 V inputs to each other, grounds to ground/attach and SDA to SCL",
+    "accessibility_status": "flat half recessed 0.3 mm into the tray underside so the pad sits flat on its own; detached base shows the spring housing 0.3 mm and its plungers 1.3 mm above the cap; IEC-style ESD test remains",
+    "tail_joint_reservation_d": 2.5,
+    "tail_joint_reservation_basis": "solder joint plus heat-shrink sleeve on each tail; checked as a column from the tray floor top to the main PCB underside",
+    "spring_tail_reservation_depth": 3.0,
+    "tail_to_live_pad_min": 1.0
   },
   "magnets": {
     "status": "vendor_neutral_interface_physical_force_gate",
@@ -140,12 +144,72 @@
     "grade": "N45",
     "coating": "epoxy",
     "pocket_d": 6.3,
-    "centers": [[-32.0, -28.0], [0.0, -40.0], [-32.0, 28.0], [32.0, 28.0]],
+    "centers": [[32.0, -28.0], [0.0, -40.0], [32.0, 28.0], [-32.0, 28.0]],
     "tray_pole_facing_cap": ["N", "N", "S", "S"],
     "cap_pole_facing_tray": ["S", "S", "N", "N"],
     "cap_roof": 0.8,
     "tray_floor_membrane": 0.5,
     "final_face_gap": 1.3,
-    "provisional_measured_closing_force_target_n": 14.0
+    "provisional_measured_closing_force_target_n": 14.0,
+    "mirror_note": "mirror about X = 0 of the earlier set; each position keeps its pole"
+  },
+  "harness": {
+    "basis": "straight-line pad-to-tail runs from the KiCad pads (aux J2 at the board top to the spring-half tails; main J2 at the PCB underside to the flat-half tails at the tray floor top); cut length = run + slack, rounded up",
+    "base_slack_mm": 15.0,
+    "tray_slack_mm": 20.0,
+    "base_cut_mm": {
+      "P1": 36,
+      "P2": 34,
+      "P3": 37,
+      "P4": 38,
+      "P5": 42,
+      "P6": 45
+    },
+    "tray_cut_mm": {
+      "P1": 57,
+      "P2": 49,
+      "P3": 53,
+      "P4": 56,
+      "P5": 60,
+      "P6": 68
+    }
+  },
+  "rf": {
+    "antenna_metal_min_mm": 30.0,
+    "basis": "Fanstel's range-performance recommendation, BC840 module data sheet, antenna placement notes: \"For the best Bluetooth range performance, keep all external metal at least 30mm from the antenna area.\" The same notes say: \"Don't use a module with internal antenna inside a metal case.\" The enclosure is plastic",
+    "scope": "gated: every metal part this base design places (perimeter magnets, cap screws, the connector and its integral magnets). Listed, not gated (rf_fixed_metal_accepted): the aux board's own H1/H2 M2 screws, positions fixed by the frozen board, and the battery pouch, which cannot move further within the cavity. H2 and the pouch are inside 30 mm and may reduce Bluetooth range; they are accepted for this experimental release because a desk peripheral needs only a few metres, and the BLE range test covers them",
+    "measure": "nearest metal edge to the BC840 courtyard from the KiCad board, in plan"
+  },
+  "component_heights_mm": {
+    "basis": "height above the board's mounting face for each KiCad footprint. verified: the value is at least the height in the cited primary source on disk (the KiCad 3D model the footprint references, placed with its offset and rotation, or the manufacturer's package drawing); any excess is allowance. UNVERIFIED: no primary source on disk; the generator reports the part's smallest clearance margin (component_height_margins)",
+    "aux": {
+      "R_0402_1005Metric": {"height_mm": 0.4, "status": "verified", "source": "KiCad 9 model Resistor_SMD.3dshapes/R_0402_1005Metric.step: 0.35 mm"},
+      "C_0402_1005Metric": {"height_mm": 0.55, "status": "verified", "source": "KiCad 9 model Capacitor_SMD.3dshapes/C_0402_1005Metric.step: 0.50 mm"},
+      "C_0603_1608Metric": {"height_mm": 0.9, "status": "verified", "source": "KiCad 9 model Capacitor_SMD.3dshapes/C_0603_1608Metric.step: 0.80 mm"},
+      "C_1206_3216Metric": {"height_mm": 1.8, "status": "verified", "source": "KiCad 9 model Capacitor_SMD.3dshapes/C_1206_3216Metric.step: 1.60 mm"},
+      "C_1210_3225Metric": {"height_mm": 2.8, "status": "verified", "source": "KiCad 9 model Capacitor_SMD.3dshapes/C_1210_3225Metric.step: 2.50 mm"},
+      "L_Coilcraft_XxL4030": {"height_mm": 3.1, "status": "UNVERIFIED", "source": "L1 is Coilcraft XEL4030-102MEC; the referenced model L_Coilcraft_XxL4030.step is not installed and no XEL4030 drawing is on disk. Closest on-disk source, a sibling part only: KiCad 9 model Inductor_SMD.3dshapes/L_Coilcraft_XAL4030-XXX.step, 3.10 mm"},
+      "SOT-563": {"height_mm": 0.63, "status": "verified", "source": "KiCad 9 model Package_TO_SOT_SMD.3dshapes/SOT-563.step: 0.63 mm (U2 TPS61023)"},
+      "SOT-23-6": {"height_mm": 1.55, "status": "verified", "source": "KiCad 9 model Package_TO_SOT_SMD.3dshapes/SOT-23-6.step: 1.55 mm (U3 AP22653A, U6 TPS22917L)"},
+      "VSSOP-8_3x3mm_P0.65mm": {"height_mm": 1.35, "status": "verified", "source": "KiCad 9 model Package_SO.3dshapes/VSSOP-8_3x3mm_P0.65mm.step: 1.35 mm (U5 TCA9511A)"},
+      "MCP73871_ML_QFN20_4x4_P0.5_EP2.8x2.8_C04-126-ML": {"height_mm": 1.0, "status": "verified", "source": "Microchip MCP73871 data sheet DS20002090F p. 27, drawing C04-126-ML Rev D: overall height A 1.00 mm max (the footprint references no 3D model)"},
+      "BC840M-p_LGA64_P0.8_D0.3048": {"height_mm": 1.65, "status": "UNVERIFIED", "source": "no BC840M-p drawing or 3D model on disk; a development review records Fanstel's 1.6 mm maximum for BC840M-p (a review, not the drawing); the older Fanstel BC840/M/E data sheet (Ver 1.00) lists BC840M as 1.5 mm thick; +0.05 mm allowance over 1.6"},
+      "JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal": {"height_mm": 5.5, "status": "verified", "source": "JST PH connector catalogue (ePH), p. 4, Header (SMT type), side entry type (S2B-PH-SM4-TB): height 5.5 mm (nominal; the referenced KiCad model is not installed)"},
+      "J2_WireHarness_2x03_P2.54_D1.0_Strain2x": {"height_mm": 3.0, "status": "UNVERIFIED", "source": "design reservation for harness solder joints and wire exit on DNP interface pads (aux BOM J2); no part drawing exists"},
+      "SolderWire-0.127sqmm_1x02_P3.7mm_D0.48mm_OD1mm_Relief2x": {"height_mm": 3.0, "status": "UNVERIFIED", "source": "design reservation for the TH1 NTC lead solder joints and exit; the referenced KiCad model is not installed"},
+      "Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical": {"height_mm": 0.0, "status": "verified", "source": "DNP copper pads only (aux BOM J4); nothing is fitted"}
+    },
+    "main": {
+      "R_0402_1005Metric": {"height_mm": 0.4, "status": "verified", "source": "KiCad 9 model Resistor_SMD.3dshapes/R_0402_1005Metric.step: 0.35 mm"},
+      "C_0402_1005Metric": {"height_mm": 0.55, "status": "verified", "source": "KiCad 9 model Capacitor_SMD.3dshapes/C_0402_1005Metric.step: 0.50 mm"},
+      "C_0805_2012Metric": {"height_mm": 1.45, "status": "verified", "source": "KiCad 9 model Capacitor_SMD.3dshapes/C_0805_2012Metric.step: 1.25 mm"},
+      "SOT-23-6": {"height_mm": 1.55, "status": "verified", "source": "KiCad 9 model Package_TO_SOT_SMD.3dshapes/SOT-23-6.step: 1.55 mm; TI TPS2553 data sheet SLVS841F, DBV0006A outline: 1.45 mm max (U4-U6, U8)"},
+      "SOT-23-5": {"height_mm": 1.55, "status": "verified", "source": "KiCad 9 model Package_TO_SOT_SMD.3dshapes/SOT-23-5.step: 1.55 mm (U3 AP2112K-3.3)"},
+      "TI_DRL8_SOT-5X3_2.1x1.6mm_P0.5mm": {"height_mm": 0.63, "status": "verified", "source": "TI TPS2116 data sheet SLVSFG1A, DRL0008A outline: 0.6 mm max (the footprint references no 3D model)"},
+      "SW_MX_HS_CPG151101S11_1u": {"height_mm": "case", "status": "verified", "source": "marbastlib 3dmodels/HS_CPG151101S11_MX.step at the footprint's model offset and rotation: 1.82 mm below the board; the released case socket keep-out bottom (Z_SOCKET_BOT) used here is 1.94 mm below the real board underside"},
+      "LED_6028R": {"height_mm": "case", "status": "verified", "source": "marbastlib 3dmodels/LED_SK6812MINI-E.step at the footprint's model offset and rotation: 0.94 mm below the board; the released case keep-out bottom (LED_RM_Z0) used here is 2.09 mm below"},
+      "LED_WS2812_4020": {"height_mm": 2.0, "status": "verified", "source": "marbastlib 3dmodels/LED_WS2812_4020.step at the footprint's model offset and rotation: 2.00 mm below the board, 0.11 mm deeper than the released case side-LED keep-out (LED_SIDE_Z0, 1.89 mm), so the model height is used"},
+      "PinHeader_1x08_P2.54mm_Vertical": {"height_mm": "joints", "status": "UNVERIFIED", "source": "DNP header, not fitted: each harness solder joint under a used J2 pad is a 2.0 mm diameter x 1.5 mm design reservation"}
+    }
   }
 }
