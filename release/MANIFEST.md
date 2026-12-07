@@ -24,14 +24,14 @@ gate/printability outputs, case-model checks, and renders predate this output re
 only as legacy source/history or case-generator compatibility; they are **not** authority for these
 four files and the public release does not regenerate them.
 
-## Stats: 157 files, 51.2 MiB (53652814 bytes) (MANIFEST.md excluded)
+## Stats: 180 files, 53.9 MiB (56541238 bytes) (MANIFEST.md excluded)
 
 ### root
 
 | file | md5 | bytes | provenance |
 |---|---|---|---|
 | `HOW-TO-ORDER.md` | `04f2b51296aaeb1dd511d3393b8567c6` | 10241 | Stage: v5.8 public release documentation. Covers the Ø4.0 TP5 solder landing, factory-placed RE1, optional user-solder TP5 contact, Voron-style M3×4×5 tray inserts, current order files, and physical first-article caveats. 2026-12-07: links the test coupons in `hardware/case/v2/coupons/`. |
-| `RELEASE.md` | `4f4b7edb9803405db01fba4282f7aac3` | 74088 | Stage: v5.8 public release documentation. Covers the Ø4.0 TP5 solder landing, factory-placed RE1, optional user-solder TP5 contact, Voron-style M3×4×5 tray inserts, current order files, and physical first-article caveats. |
+| `RELEASE.md` | `50f42f9237f2cf21b5e96a547c3040a9` | 75457 | Stage: v5.8 public release documentation. Covers the Ø4.0 TP5 solder landing, factory-placed RE1, optional user-solder TP5 contact, Voron-style M3×4×5 tray inserts, current order files, and physical first-article caveats. 2026-12-07: v6.0 experimental wireless note and the list of other changes in this update added at the top; the v5.8 text below is unchanged. |
 
 ### firmware
 
@@ -200,6 +200,36 @@ four files and the public release does not regenerate them.
 | `hardware/pcb/v5_8.kicad_pro` | `21155fc0f4eb6f798484edca0e04d403` | 10559 | Stage: current public KiCad project, byte-identical to the verified v5.7 project settings. |
 | `hardware/pcb/v5_8_orient.png` | `95fc16a468a2f17ef9e2f696c16bef30` | 64174 | Stage: v5.8 LED orientation evidence. Gate: INWARD 8 / OUTWARD 2, as intended. |
 | `hardware/pcb/v5_8_render_top.png` | `9529fb402a2fe7c0e63cd86e16160291` | 190757 | Stage: v5.8 top-board configurator texture source. Derived from the verified v5.7 plot by applying the only board-graphics delta, TP5 Ø1.5→Ø4.0, after the exact board diff proved all other plotted geometry unchanged. |
+
+### hardware/v6_wireless
+
+Experimental, untested v6 wireless design. Nothing here has been fabricated, flashed or powered. v5.8 remains the canonical build.
+
+| file | md5 | bytes | provenance |
+|---|---|---|---|
+| `hardware/v6_wireless/README.md` | `4ff1601d9c05b2d59f7ed127180b65c8` | 16209 | Stage: v6 builder guide (2026-12-07): what v6 is, the J2 changes from v5.8, known limits, ordering, printing, parts, harness order, magnet polarity, flashing and open test items. |
+| `hardware/v6_wireless/firmware/SHA256SUMS` | `6b7ca74019a13b1da31c6f2914c07f0b` | 295 | Stage: SHA-256 sums for the three v6 firmware files, relative paths. Gate: `shasum -a 256 -c SHA256SUMS` 3/3 OK. |
+| `hardware/v6_wireless/firmware/agentpad13_v6_wireless.uf2` | `f534f5e885bbfec9ab2391bc5a7ddfc2` | 115200 | Stage: frozen v6 RP2040 Vial build (BUILD_ID 0x5809E0), copied byte-for-byte from the development build; SHA-256 2450322e…. v6 boards only. Never flashed on hardware. |
+| `hardware/v6_wireless/firmware/agentpad13_v6_wireless_bc840.hex` | `a96121aced851d0b9e8a6dffdb1c2ba6` | 482588 | Stage: frozen v6 BC840 (nRF52840) Zephyr build, Intel HEX only (the debug ELF embeds build-host paths and is not published); SHA-256 dd8fdad9…. Never flashed on hardware. |
+| `hardware/v6_wireless/firmware/agentpad13_v6_wireless_reference.uf2` | `6cd7979a3d9497b75b206469d59bcbdd` | 99840 | Stage: frozen v6 RP2040 plain-QMK default build, copied byte-for-byte from the development build; SHA-256 b98e12aa…. v6 boards only. Never flashed on hardware. |
+| `hardware/v6_wireless/mechanical/BOM.csv` | `93a5773d10002e65f67bb5ef93567ac2` | 2587 | Stage: v6 base mechanical bill of materials, verbatim from the development tree: battery, connector pair, harness contact order, magnet polarity, inserts and screws. |
+| `hardware/v6_wireless/mechanical/README.md` | `3056ba7dd036ef4e2ec0312b3b8f13e7` | 8564 | Stage: v6 base mechanical design notes. Development copy with internal file references replaced by published paths and the CAD section rewritten to describe what is published. |
+| `hardware/v6_wireless/mechanical/stl/agentpad13_v6_body.stl` | `2038bc5eaae42a32a56ead27aa4cdf4b` | 465084 | Stage: v6 base body, assembled physical frame, byte-identical to the development export. Gate: watertight, 0 non-manifold edges; 91.6 × 107.4 × 24.49 mm. Not yet printed. |
+| `hardware/v6_wireless/mechanical/stl/agentpad13_v6_cap.stl` | `f047af7188e3a90521b536f54b8cb9a2` | 357684 | Stage: v6 base removable cap, assembled physical frame, byte-identical to the development export. Gate: watertight, 0 non-manifold edges; 84.8 × 100.6 × 6.43 mm. Not yet printed. |
+| `hardware/v6_wireless/mechanical/stl/agentpad13_v6_tray.stl` | `5a30340df9ee5f206c46fba4bb8788c5` | 639284 | Stage: v6 tray (v5.8 tray with peg pockets filled, magnet and connector pockets added), assembled physical frame, byte-identical to the development export. Gate: watertight, 0 non-manifold edges; 86.3 × 102.1 × 11.0 mm. Not yet printed. |
+| `hardware/v6_wireless/pcb/README-UPLOAD.md` | `8e714fe457840e96aecd47b707acd3ae` | 10581 | Stage: v6 PCBWay order runbook for the main and auxiliary boards. Development copy with internal file references replaced by published paths; order settings unchanged. |
+| `hardware/v6_wireless/pcb/aux/PCBWAY-ASSEMBLY-NOTES.md` | `e86c33c24ea89d94f5bcdec46d84000b` | 2188 | Stage: v6 auxiliary-board order file, byte-identical to the frozen development package. Never fabricated. |
+| `hardware/v6_wireless/pcb/aux/UPLOAD-BOM.csv` | `4a7fd1eb0446db6515b3e540a2c8d8a4` | 4403 | Stage: v6 auxiliary-board order file, byte-identical to the frozen development package. Never fabricated. |
+| `hardware/v6_wireless/pcb/aux/UPLOAD-CPL.csv` | `c80b81b892d75c8285602571382c85e0` | 1154 | Stage: v6 auxiliary-board order file (29 placements), byte-identical to the frozen development package. Never fabricated. |
+| `hardware/v6_wireless/pcb/aux/UPLOAD-GERBERS.zip` | `c4d50c06b9915d4a083cc3058a0c4370` | 56359 | Stage: v6 auxiliary-board order file, byte-identical to the frozen development package. Never fabricated. |
+| `hardware/v6_wireless/pcb/main-opaque/PCBWAY-ASSEMBLY-NOTES.md` | `31ece6aea6fbfb00d948d1d168c12407` | 1973 | Stage: v6 main-board order file, opaque variant, byte-identical to the frozen development package. Never fabricated. |
+| `hardware/v6_wireless/pcb/main-opaque/UPLOAD-BOM.csv` | `127a7727c82eb183c8423fca47667455` | 7682 | Stage: v6 main-board order file, opaque variant, byte-identical to the frozen development package. Never fabricated. |
+| `hardware/v6_wireless/pcb/main-opaque/UPLOAD-CPL.csv` | `215e68dfc281cc417cb14972dce83241` | 4307 | Stage: v6 main-board order file, opaque variant (101 placements), byte-identical to the frozen development package. Never fabricated. |
+| `hardware/v6_wireless/pcb/main-opaque/UPLOAD-GERBERS.zip` | `aacdf112c66cf2dd5dd4fc699c16df35` | 298204 | Stage: v6 main-board order file, opaque variant; same Gerbers as the translucent variant. Byte-identical to the frozen development package. Never fabricated. |
+| `hardware/v6_wireless/pcb/main-translucent/PCBWAY-ASSEMBLY-NOTES.md` | `31ece6aea6fbfb00d948d1d168c12407` | 1973 | Stage: v6 main-board order file, translucent variant, byte-identical to the frozen development package. Never fabricated. |
+| `hardware/v6_wireless/pcb/main-translucent/UPLOAD-BOM.csv` | `aa0e5b067e73afab6f37f0328a895a6d` | 7518 | Stage: v6 main-board order file, translucent variant, byte-identical to the frozen development package. Never fabricated. |
+| `hardware/v6_wireless/pcb/main-translucent/UPLOAD-CPL.csv` | `3db7d9873df26c2adf9e12a82dd8c943` | 5174 | Stage: v6 main-board order file, translucent variant (121 placements), byte-identical to the frozen development package. Never fabricated. |
+| `hardware/v6_wireless/pcb/main-translucent/UPLOAD-GERBERS.zip` | `aacdf112c66cf2dd5dd4fc699c16df35` | 298204 | Stage: v6 main-board order file, translucent variant; same Gerbers as the opaque variant. Byte-identical to the frozen development package. Never fabricated. |
 
 ### renders
 

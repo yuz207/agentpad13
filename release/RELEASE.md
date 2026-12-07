@@ -1,5 +1,23 @@
 # AgentPad13 v5.8 release — 2026-08-24
 
+> **v6.0 — 2026-12-07 — experimental wireless design, untested.** Adds
+> `hardware/v6_wireless/`: the v5.8 main board plus ten bottom-side parts (a TPS2116 power-path
+> selector, a TPS2553-1 protected charging switch, four resistors and four capacitors), and an
+> optional magnetic wedge base with an nRF52840 Bluetooth radio, a 1S battery, its charger and a
+> boost converter. It includes PCBWay order files for the main and auxiliary boards, three
+> printable parts and the v6 firmware. No v6 board has been fabricated, no v6 firmware flashed,
+> and nothing powered. The design has passed CAD, layout and software checks only; its README
+> lists the known limits and what testers need to measure. **v5.8, below, remains the canonical,
+> recommended wired build, and none of its order, print or flash files changed.**
+>
+> Also in this update:
+> - `hardware/case/v2/coupons/` adds printable test coupons for the fits not yet proven on a print,
+>   chiefly the tray's 1.40 mm insert wall and the touch contact.
+> - The configurator starts keycaps translucent, draws the joystick from its manufacturer
+>   drawing, and turns the restricted joystick topper so it covers the joystick's pot housings.
+> - Local file-system paths are removed from published notes, records and script usage comments.
+> - `MANIFEST.md` Stats are corrected; the self-check had printed 5/9.
+
 Self-contained snapshot of the v5 deliverables. Every file here is a **COPY**;
 the originals remain in their working locations. This bundle mirrors the
 `v4-release-compiled/` (Rev A) pattern, scoped to the v5 diff. Companion

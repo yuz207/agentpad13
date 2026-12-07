@@ -1,0 +1,23 @@
+Board,References,Qty,Value,Manufacturer,MPN,LCSC,DigiKey,Approved_Alternates,Footprint,Populate,Substitution,Assembly_method,Notes
+aux,"C1,C2,C3,C8,C14",5,10u 16V X7R,TDK,C3216X7R1C106K160AC,C2167646,445-4042-1-ND,Any 1206 10uF 10% X7R >=16V MLCC retaining >=4.7uF at 5.5V DC bias,C_1206_3216Metric,YES,YES,PCBWAY,MCP73871 reference bypass; 4.7uF minimum after DC-bias derating | TPS61023 input bypass
+aux,"C5,C15",2,4.7u 10V X5R,Samsung,CL10A475KP8NNNC,C1705,1276-1044-1-ND,Any 0603 4.7uF 10% X5R/X7R >=10V MLCC retaining >=1uF at 5.5V DC bias; GRM188R61A475KAAJD,C_0603_1608Metric,YES,YES,PCBWAY,TPS22917L local VIN bypass using qualified C5 part | Fanstel-required effective VDD-to-ground capacitance
+aux,"C6,C12,C13",3,100n 10V X7R,Samsung,CL05B104KO5NNNC,C1525,1276-1003-1-ND,Any 0402 100nF 10% X7R >=10V MLCC,C_0402_1005Metric,YES,YES,PCBWAY,TCA9511A local bypass
+aux,C9,1,22u 16V X7R,TDK,C3225X7R1C226M250AC,,445-3955-1-ND,,C_1210_3225Metric,YES,NO,PCBWAY,Sole TPS61023 output capacitor; keep at VOUT/GND pins and validate stability/load steps in layout
+aux,J1,1,"2-pin JST-PH horizontal battery connector, 2.0 mm",JST,S2B-PH-SM4-TB(LF)(SN),,455-S2B-PH-SM4-TBCT-ND,"Footprint-compatible PH2.0 2-pin right-angle SMT header; pin 1 PACK+, pin 2 GND",JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal,YES,YES,PCBWAY,"Battery connector only; JST pin 1 is PACK+ and pin 2 is GND. External pack is a protected two-wire 1S 103450, at least 2000mAh, with verified PH2 polarity"
+aux,J2,1,V6 BASE INTERFACE - PHYSICAL PART TBD,,,,,,J2_WireHarness_2x03_P2.54_D1.0_Strain2x,DNP,NO,DNP,Electrical boundary only; physical contact/harness is a later mechanical gate
+aux,J4,1,DNP SWD/RECOVERY PADS,,,,,,Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical,DNP,NO,DNP,Copper pads only; SWDIO/SWDCLK/RESET have no other load; no auxiliary USB
+aux,L1,1,1.0uH,Coilcraft,XEL4030-102MEC,,2457-XEL4030-102MEC-ND,,L_Coilcraft_XxL4030,YES,NO,PCBWAY,
+aux,"R1,R4",2,10.0k 1%,Yageo,RC0402FR-0710KL,,311-10.0KLRCT-ND,Any 0402 10.0k 1% >=0.063W thick-film resistor,R_0402_1005Metric,YES,YES,PCBWAY,SYS pull-up keeps active-low attachment load switch off while detached
+aux,"R2,R11",2,100k 1%,Yageo,RC0402FR-07100KL,,311-100KLRCT-ND,Any 0402 100k 1% >=0.063W thick-film resistor,R_0402_1005Metric,YES,YES,PCBWAY,Hardware-off default for both boost and output switch
+aux,R3,1,165k 1%,Yageo,RC0402FR-07165KL,,311-165KLRCT-ND,Any 0402 165k 1% resistor with TCR <=100ppm/C,R_0402_1005Metric,YES,YES,PCBWAY,Single fixed parallel bias; closes full MCP+TDK R/T tolerance window inside 0C to 45C
+aux,"R5,R6",2,4.70k 1%,Yageo,RC0402FR-074K7L,,311-4.70KLRCT-ND,Any 0402 4.7k 1% >=0.063W thick-film resistor,R_0402_1005Metric,YES,YES,PCBWAY,
+aux,R9,1,750k 0.1%,Panasonic,ERA-2AEB754X,,,Any 0402 750k 0.1% resistor with TCR <=25ppm/C,R_0402_1005Metric,YES,YES,PCBWAY,
+aux,R10,1,100k 0.1%,Panasonic,ERA-2AEB104X,,P100KDCCT-ND,Any 0402 100k 0.1% resistor with TCR <=25ppm/C,R_0402_1005Metric,YES,YES,PCBWAY,
+aux,R12,1,40.2k 1%,Yageo,RC0402FR-0740K2L,,311-40.2KLRCT-ND,Any 0402 40.2k 1% >=0.063W thick-film resistor,R_0402_1005Metric,YES,YES,PCBWAY,
+aux,TH1,1,10k NTC B3988,TDK,B57861S0103F045,,495-6715-ND,,SolderWire-0.127sqmm_1x02_P3.7mm_D0.48mm_OD1mm_Relief2x,DNP,NO,POST_ASSEMBLY,One insulated-lead NTC bonded to pouch broad face; direct leads terminate on PCB pads
+aux,U1,1,MCP73871-2AAI/ML,Microchip,MCP73871-2AAI/ML,,MCP73871-2AAI/ML-ND,,MCP73871_ML_QFN20_4x4_P0.5_EP2.8x2.8_C04-126-ML,YES,NO,PCBWAY,"Reference USB100 straps: VPCC=IN, SEL=0, PROG2=0, CE=IN, TE=IN; A option has timer disabled"
+aux,U2,1,TPS61023,Texas Instruments,TPS61023DRLR,,296-TPS61023DRLRCT-ND,,SOT-563,YES,NO,PCBWAY,
+aux,U3,1,AP22653A,Diodes Incorporated,AP22653AW6-7,C1511768,31-AP22653AW6-7CT-ND,,SOT-23-6,YES,NO,PCBWAY,Latch-off current limit and reverse-current-blocking output boundary
+aux,U4,1,BC840M-p,Fanstel,BC840M-p,,,,BC840M-p_LGA64_P0.8_D0.3048,YES,NO,PCBWAY,Integrated nRF52840/RF/antenna/main clock/DC-DC inductors; REGOUT0=3.0V; battery bands use internal SAADC VDDHDIV5; no USB or external antenna
+aux,U5,1,TCA9511A,Texas Instruments,TCA9511ADGKR,,296-TCA9511ADGKRCT-ND,,VSSOP-8_3x3mm_P0.65mm,YES,NO,PCBWAY,Powered-off high-impedance I2C boundary; EN follows BC840 VDD
+aux,U6,1,TPS22917L,Texas Instruments,TPS22917LDBVR,,296-TPS22917LDBVRCT-ND,,SOT-23-6,YES,NO,PCBWAY,Active-low attachment load switch; QOD tied to VOUT; CT open

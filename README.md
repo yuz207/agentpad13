@@ -27,6 +27,7 @@ release/            The bundle — everything you order, print or flash.
   RELEASE.md          What shipped and why, section by section.
   MANIFEST.md         Every file in the bundle with its md5 and byte count.
   hardware/           Board fab package, case, plate, bases, keycaps, toppers, gasket.
+    v6_wireless/        The experimental v6 wireless design. Untested: read its README first.
   firmware/           Flashable UF2s, BRING-UP.md, POLARITY-NOTE.md.
 configurator/       The published site and its consumption assets; current outputs are copied from development.
 firmware/           vial-qmk tree, simulations, conformance tests, BUILD.md.
@@ -50,6 +51,17 @@ topper paired with a TPU restrictor. Details are in [`release/RELEASE.md`](relea
 - **Bases — complete.** Three optional printed bases; the case is finished without one.
 - **Firmware — validated.** Emulator-booted and protocol-conformant. Flash `agentpad13.uf2`.
 - **Configurator — live.** Static files: no build step, no network calls, no dependencies.
+
+### AgentPad13 v6 wireless (experimental, untested)
+
+[`release/hardware/v6_wireless/`](release/hardware/v6_wireless/README.md) adds Bluetooth and a
+battery as an optional magnetic base. It is the v5.8 main board plus ten parts for a power-path
+selector and a protected charging switch, and a detachable wedge carrying an nRF52840 radio, a 1S
+battery, its charger and a boost converter. **None of it has been built: no v6 board has been
+fabricated, no v6 firmware flashed, and nothing powered.** It is published for first builders to
+test, with order files, printable parts and firmware. v5.8 stays the canonical, recommended wired
+build, and none of its order, print or flash files change. The v6 firmware is v6-only, so never
+flash it on a v5.x pad.
 
 ### AgentPad13 Direct OAI (experimental alternative)
 
