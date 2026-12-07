@@ -8,6 +8,10 @@ You order the assembled PCB, and optionally the FR4 plate. Everything else you p
 is roughly $35–45 plus parts — **every price here is an estimate and prices change.** What shipped
 and why is [`RELEASE.md`](RELEASE.md).
 
+**Want to check the fits on your printer first?** [`hardware/case/v2/coupons/`](hardware/case/v2/coupons/README.md)
+has small test prints: the tray's 1.40 mm heat-set insert wall, the corner screw joint, the USB
+port, the touch contact and the TPU stick socket. Each comes with what a pass and a fail look like.
+
 ## 1. LED band
 
 **Do you want the case edges to glow?** **yes** → the **translucent** SKU (10 edge-underglow LEDs
