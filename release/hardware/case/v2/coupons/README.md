@@ -16,10 +16,11 @@ heat-set insert wall** and the **touch-key contact**.
 Every file is already in print orientation: load it, don't rotate it, don't scale it. The corner
 coupons sit at their assembled heights, so your slicer drops them to the bed.
 
-The six case coupons are cut from the model in `../agentpad13_case_v2.py`, the same script that
-makes the published tray, band and plate. The TPU coupon is built on the published puck topper's
-shell. A printability check flags overhangs on the tray-corner, band-corner and USB coupons, plus
-a 0.8 mm section on the USB coupon. Those come from the real parts, which is the point.
+The six case coupons come from the model in `../agentpad13_case_v2.py`, the same script that makes
+the published tray, band and plate. Four are crops of the real parts; the insert ladder and touch
+jig are built from its dimensions. The TPU coupon is built on the published puck topper's shell.
+A printability check flags overhangs on the tray-corner, band-corner and USB coupons, plus a
+0.8 mm section on the USB coupon. Those come from the real parts, which is the point.
 
 ## Insert ladder
 
