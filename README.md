@@ -56,9 +56,10 @@ topper paired with a TPU restrictor. Details are in [`release/RELEASE.md`](relea
 ### AgentPad13 v6 wireless (experimental, untested)
 
 [`release/hardware/v6_wireless/`](release/hardware/v6_wireless/README.md) adds Bluetooth and a
-battery as an optional magnetic base. It is the v5.8 main board plus ten parts for a power-path
-selector and a protected charging switch, and a detachable wedge carrying an nRF52840 radio, a 1S
-battery, its charger and a boost converter. **None of it has been built: no v6 board has been
+battery as an optional magnetic base. It is the v5.8 main board with ten added parts for a
+power-path selector and a protected charging switch, plus three front-silkscreen texts and a
+1.64 mm dangling copper stub, and a detachable wedge carrying an nRF52840 radio, a 1S battery, its
+charger and a boost converter. **None of it has been built: no v6 board has been
 fabricated, no v6 firmware flashed, and nothing powered.** It is published for first builders to
 test, with order files, printable parts and firmware. v5.8 stays the canonical, recommended wired
 build, and none of its order, print or flash files change. The v6 firmware is v6-only, so never
@@ -115,7 +116,11 @@ The experimental v6 firmware's source and build note are in
 - `firmware/` and `release/firmware/` — **GPL-2.0-or-later** (QMK/vial-qmk
   derivative), except `firmware/tests/conformance/protocol_oracle.py`, which is
   **MIT**, and the nRF52840 application files in `firmware/v6_wireless/nrf52840/`
-  marked **Apache-2.0**. Corresponding source for the prebuilt UF2s = this tree built against
-  [vial-qmk](https://github.com/vial-kb/vial-qmk) per `firmware/BUILD.md`. For the
-  v6 UF2s and HEX it is `firmware/v6_wireless/`, built as its `BUILD.md` describes
-  on the keyboard tree at tag `v5.8`.
+  marked **Apache-2.0**. Corresponding source for the prebuilt UF2s, built
+  against [vial-qmk](https://github.com/vial-kb/vial-qmk) per `firmware/BUILD.md`:
+  `agentpad13.uf2`, `agentpad13_reference.uf2` and the two v6 UF2s were built from
+  the keyboard code at tag `v5.8`, so none of them includes commit `0caabba`'s
+  touch-toggle fix; the v6 UF2s add `firmware/v6_wireless/` as its `BUILD.md`
+  describes. `agentpad13_codex_oai.uf2` was built from the Direct OAI keyboard code,
+  which includes `0caabba`. The v6 HEX is built with Zephyr from
+  `firmware/v6_wireless/nrf52840/`.

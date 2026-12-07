@@ -19,8 +19,8 @@
 
 ## What v6 is
 
-- **The main board is v5.8 plus ten bottom-side parts.** Everything on v5.8 stays, including its
-  4.0 mm TP5 touch landing and the exact Bourns encoder. The additions are a TI TPS2116 power
+- **The main board is v5.8 with ten added bottom-side parts.** Everything on v5.8 stays, including
+  its 4.0 mm TP5 touch landing and the exact Bourns encoder. The additions are a TI TPS2116 power
   selector (U7), which picks USB or the base's 5 V; a TI TPS2553-1 protected switch (U8), which
   feeds charging current down to the base; four resistors (R13–R16); and four capacitors
   (C50–C53). Both connect through the board's existing eight-pin J2 pads. **With no base attached,
@@ -42,8 +42,9 @@
 
 ## What changes from v5.8
 
-The main-board package is public v5.8 plus the ten parts above. Five existing pads change net; no
-existing part moves. The eight-pin J2 pads change as follows:
+The main-board package is public v5.8 with the ten added parts above and their routing, plus
+three front-silkscreen texts and a 1.64 mm dangling `VBUS` copper stub that carries no current.
+Five existing pads change net; no existing part moves. The eight-pin J2 pads change as follows:
 
 | J2 pin | v5.8 | v6 |
 |---:|---|---|
@@ -56,9 +57,9 @@ existing part moves. The eight-pin J2 pads change as follows:
 | 7 | GP28 | GP28, unused by v6 |
 | 8 | +5V | `BASE5_IN`, the base's 5 V back to the board |
 
-The parts v5.8 does not let the assembler substitute stay locked: the RE1 encoder (Bourns
-`PEC11R-4215F-S0024`), JS1, the Kailh sockets, the BOOT/RESET buttons (three named drop-ins),
-both LED types and F1.
+The fit- and function-critical parts stay locked, each as the exact part v5.8's uploaded BOM
+names, with no alternates: the RE1 encoder (Bourns `PEC11R-4215F-S0024`), JS1, the Kailh sockets,
+the BOOT/RESET buttons, both LED types, F1 and the QSPI flash (U2).
 
 v6 needs its own firmware and its own tray, both in this folder.
 
@@ -89,10 +90,11 @@ Read these before you order anything.
 5. **The base's 5 V output may latch off at power-up.** The AP22653A's minimum fault-blanking time
    is 2 ms. A first-order calculation puts a fully loaded startup at up to 2.75 ms, so it could
    trip the latch. This has not been measured.
-6. **Don't force a rotated seat.** The tray fits the base rotated 180 degrees, and the perimeter
-   magnets are poled to push it off. If you force it with USB connected, the base still switches
-   on and may back-feed about 0.54–0.70 A toward the pad's USB supply. The contact order keeps
-   5 V off ground and off the logic pins, but this case has never been tested.
+6. **A rotated seat can't mate.** The tray still fits on the base rotated 180 degrees, but the
+   connector sits off-centre, so its contacts land 7.3 mm from the nearest mating contact, and the
+   perimeter magnets are poled to push the tray off. The contact order is a second layer: it keeps
+   the connector itself from putting 5 V on ground or a logic pin. It does not protect the
+   boards' J2 solder pads, which is why the continuity check below is mandatory.
 7. **Two things are unverified:** whether the connector's own two magnets also repel a rotated
    seat, and whether the base shuts off cleanly when you lift the tray off while it runs on
    battery.
@@ -100,9 +102,10 @@ Read these before you order anything.
    has configured the pad over USB. The board can't tell what a plain wall charger offers, so it
    never charges from one.
 9. **The v6 tray is made for the v6 base.** It fills the four peg pockets, so the v5.8 riser,
-   wedge and pedestal bases don't attach to it; for one of those, use the v5.8 tray. Its
-   connector half also stands 1 mm below the tray's underside, so on a desk without the base the
-   pad rests on the connector.
+   wedge and pedestal bases don't attach to it; for one of those, use the v5.8 tray. Its connector
+   half is recessed 0.3 mm into its underside, so the pad sits flat on a desk without the base.
+   The detached base shows its contacts: the spring housing stands 0.3 mm and its plungers
+   1.3 mm above the cap.
 10. **The auxiliary board needs 0.150 mm copper gaps.** Two IC land patterns, the boost converter
     (U2) and the I2C isolator (U5), have 0.150 mm pad-to-pad gaps. That is just under the
     runbook's 6/6 mil (0.152 mm) setting and inside PCBWay's published 4/4 mil capability. If
@@ -115,6 +118,13 @@ Read these before you order anything.
     hobby packs are not consistent, so check your pack's polarity before you plug it in.
 13. **Nothing has been fabricated, flashed or powered.** Battery drain with the base detached has
     never been measured.
+14. **One solder bridge on the J2 pads puts 5 V on the RP2040.** On the main board, J2.7 (`GP28`,
+    a raw RP2040 pin) sits 2.54 mm between J2.6 `USB5_DOWN` and J2.8 `BASE5_IN`. On the auxiliary
+    board, pad 4 (`MAIN_SCL`, an RP2040 pin once mated) is 2.54 mm from pad 6 `USB5_DOWN`. Do the
+    [continuity check](#check-before-the-first-attach-mandatory) before the first attach.
+15. **Keep the contact faces clean.** The magnets attract steel debris. A conductive bridge
+    across P5–P6 of the detached base joins `BASE_ATTACH_N` to `BASE5_IN`, so the base keeps
+    waking up and drains its battery while it sits on the desk.
 
 ## Order the boards
 
@@ -142,9 +152,10 @@ Follow [`pcb/README-UPLOAD.md`](pcb/README-UPLOAD.md). In short:
   inserts). The CAD's cap stiffness check assumed PETG.
 - **Magnet pockets** are 6.3 mm for 6 mm discs. The design calls for a print coupon to check them
   on your filament; none is published, so check the fit on your first print.
-- **The v6 tray is the v5.8 tray** with its peg pockets filled and with pockets and holes added
-  for the magnets and the connector. The plate, band, switches, keycaps, toppers and the tray's
-  M3 inserts and screws are built and bought as in [`../../HOW-TO-ORDER.md`](../../HOW-TO-ORDER.md).
+- **The v6 tray is the v5.8 tray**, including all 24 of its PCB supports, with its peg pockets
+  filled and with pockets and holes added for the magnets and the connector. The plate, band,
+  switches, keycaps, toppers and the tray's M3 inserts and screws are built and bought as in
+  [`../../HOW-TO-ORDER.md`](../../HOW-TO-ORDER.md).
 
 ## Parts you buy
 
@@ -154,18 +165,18 @@ From [`mechanical/BOM.csv`](mechanical/BOM.csv):
   0–45 °C charge range, at least 2 A through its protection circuit, leads and connector
 - 1 × no-ear six-pin magnetic pogo connector pair, 2.54 mm pitch, 29.1 × 5.1 mm. The design is
   based on AliExpress product 1005009322755856; there is no stable part number.
-- 12 × insulated wires: six for the base harness (25–30 mm service loop) and six for the tray
-  harness (length to suit)
+- 12 × insulated wires: six for the base harness and six for the tray harness (lengths under
+  [Wire the harnesses](#wire-the-harnesses))
 - 8 × 6 × 2 mm disc magnets, axially magnetized, N45 or better (four opposing pairs)
 - 4 × M2 × 3.0 heat-set inserts (CNC Kitchen TC-M2x3.0) for the cap
 - 4 × M2 cap screws, length to suit. The cap's counterbores are 4.2 mm wide and 2.1 mm deep.
+- 2 × M2 × 4 thread-forming screws for plastics, holding the auxiliary board on its two printed
+  standoffs (no inserts)
 
 Also needed, though not in that BOM:
 
 - 1 × TDK B57861S0103F045 10 kΩ NTC thermistor (TH1). PCBWay leaves it off the auxiliary board;
   you solder it to the two TH1 pads and bond the bead to the broad face of the pouch.
-- 2 × M2 thread-forming screws to hold the auxiliary board on its two printed standoffs. The
-  pilots are 1.7 mm across and 3 mm deep, under the 1.6 mm board.
 - A Tag-Connect TC2030-IDC-NL cable and an SWD probe that works with Nordic's `nrfjprog`, for
   the base radio (see Flash).
 
@@ -183,10 +194,31 @@ rear contact (the USB edge) and P6 the near contact (the user edge).
 | P5 | J2.5 GND | J2.5 `BASE_ATTACH_N` |
 | P6 (near) | J2.8 `BASE5_IN` | J2.8 `BASE5_IN` |
 
-- **Mark P1 at both ends of both leads.**
+- **Mark P1 at both ends of both leads.** On the auxiliary board, the silkscreen dot and the
+  square pad mark J2.2 (P2, GND), not P1. P1 is J2.6.
+- **Lengths.** Base lead: cut each wire to its straight-line run plus about 15 mm of slack. The
+  runs are P1 11.0, P2 9.2, P3 10.5, P4 14.2, P5 16.3 and P6 20.9 mm, so the wires are about
+  25–36 mm. Tray lead: the straight-line runs are P1 20.6, P2 16.6, P3 19.9, P4 23.2, P5 26.6
+  and P6 33.0 mm. Cut them at first fit, with enough slack to lift the main board off its
+  supports.
 - The tray lead goes on the underside of the main board's J2 pads. J2.1 and J2.7 stay off it.
   The optional OLED uses the top side of pins 1–4.
-- The spring half of the connector goes in the cap; the flat half goes in the tray.
+- The spring half of the connector goes in the cap and the flat half in the tray. Bond both at
+  the heights given in [`mechanical/README.md`](mechanical/README.md): the flat half's face sits
+  0.3 mm inside the tray's underside and must never stand proud of it.
+- Nobody knows the purchased connector's tail and magnet-post lengths yet. Above each hole in the
+  tray there is 3.59 mm of clear height to the main board's underside, so trim them to fit.
+
+## Check before the first attach (mandatory)
+
+One solder bridge on the J2 pads puts 5 V on the RP2040. After you solder both harnesses, and
+before the tray first touches the base, check both boards with a multimeter:
+
+1. No continuity between any two adjacent harness pads on either board, explicitly main J2.6–J2.7
+   and J2.7–J2.8, and auxiliary pads 4 and 6.
+2. No continuity between each 5 V pad (J2.6 and J2.8 on each board) and GND (main J2.2 and J2.5;
+   auxiliary J2.2).
+3. Look at both connector faces: no solder, flux or wire-strand bridges between contacts.
 
 ## Magnet polarity
 
@@ -269,9 +301,9 @@ Every one of these needs assembled hardware. None has been measured.
    transition.
 8. With no base attached, sweep the USB receptacle from 4.6 V down to 3.4 V at 100, 330 and
    500 mA, and record where the board drops out and whether it cycles.
-9. Seat the tray rotated 180 degrees: confirm the magnets reject it; if forced, confirm nothing is
-   damaged and measure any back-feed from the base to USB. Lift the tray from each end while
-   running on battery and confirm the base shuts off cleanly.
+9. Seat the tray rotated 180 degrees: confirm the magnets push it off and that no contact
+   touches. Lift the tray from each end while running on battery and confirm the base shuts off
+   cleanly.
 10. Attaching and detaching: contact bounce, overshoot and latch recovery when the base mates with
     USB live; continuity through compression, misalignment and repeated mating; and, once
     detached, battery drain, leakage and radio-rail discharge.

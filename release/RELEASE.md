@@ -1,9 +1,10 @@
 # AgentPad13 v5.8 release — 2026-08-24
 
 > **v6.0 — 2026-12-07 — experimental wireless design, untested.** Adds
-> `hardware/v6_wireless/`: the v5.8 main board plus ten bottom-side parts (a TPS2116 power-path
-> selector, a TPS2553-1 protected charging switch, four resistors and four capacitors), and an
-> optional magnetic wedge base with an nRF52840 Bluetooth radio, a 1S battery, its charger and a
+> `hardware/v6_wireless/`: the v5.8 main board with ten added bottom-side parts (a TPS2116
+> power-path selector, a TPS2553-1 protected charging switch, four resistors and four capacitors),
+> plus three front-silkscreen texts and a 1.64 mm dangling `VBUS` stub, and an optional magnetic
+> wedge base with an nRF52840 Bluetooth radio, a 1S battery, its charger and a
 > boost converter. It includes PCBWay order files for the main and auxiliary boards, three
 > printable parts and the v6 firmware; the firmware source is in the repository's
 > `firmware/v6_wireless/`. No v6 board has been fabricated, no v6 firmware flashed,

@@ -16,8 +16,9 @@ enclosure. The two main variants use byte-identical Gerbers and differ only in
 population: translucent includes LED15–LED24 and C40–C49; opaque omits them.
 Never mix a BOM or CPL between variants. v5.8 remains the canonical public
 board until assembled v6 prototypes pass qualification; the v6 main board is
-v5.8 (including its 4.0 mm TP5 touch landing and exact encoder) plus ten
-bottom-side parts.
+v5.8 (including its 4.0 mm TP5 touch landing and exact encoder) with ten added
+bottom-side parts and their routing, plus three front-silkscreen texts and a
+1.64 mm dangling `VBUS` F.Cu stub that carries no current.
 
 The field names below match PCBWay's current
 [Standard PCB quote form](https://www.pcbway.com/orderonline.aspx). PCBWay's
@@ -167,16 +168,28 @@ Each board folder here holds exactly its four upload files; there is nothing els
   not filtered into a false zero-warning claim.
 - Both PCB DRCs have 0 errors and 0 unconnected items, and both boards'
   zones are freshly filled (no isolated copper). The main PCB is public v5.8
-  plus only the audited v6 ECO: ten added parts and five changed pad nets. The
-  two main population variants share the same Gerbers.
+  plus only the audited v6 ECO: ten added parts and five changed pad nets,
+  plus three front-silkscreen texts and the 1.64 mm `VBUS` stub. The two main
+  population variants share the same Gerbers.
 - BOM rows marked `Substitution=NO` include every fit- or function-critical
   part that v5.8 locked: RE1 Bourns `PEC11R-4215F-S0024`, JS1, the Kailh
-  sockets, the BOOT/RESET tacts (only the three named drop-ins), both LED types
-  and F1. Do not let a substitution policy override them.
+  sockets, the BOOT/RESET tacts, both LED types, F1 and the QSPI flash, each
+  as the exact part v5.8 used, with no alternates. Do not let a substitution
+  policy override them.
 - The six-wire magnetic base connector is wired after PCBA. Follow the exact
   contact order and magnet polarity in `../mechanical/BOM.csv` and
-  `../mechanical/README.md`; the order is chosen so a
-  180-degree-reversed seat cannot put 5 V on a logic pin or ground.
+  `../mechanical/README.md`. The connector sits off the
+  rotation centre, so a tray seated rotated 180 degrees touches no contact,
+  and the contact order keeps the connector itself from putting 5 V on a logic
+  pin or ground. That does not protect the boards' J2 solder pads: 5 V sits
+  2.54 mm from raw RP2040 GPIOs (main J2.7 `GP28` between J2.6 and J2.8;
+  auxiliary pad 4 `MAIN_SCL` next to pad 6), so one solder bridge puts 5 V on
+  the RP2040. **Before the first attach, check both boards with a
+  multimeter:** no continuity between any two adjacent harness pads
+  (explicitly main J2.6-J2.7, J2.7-J2.8 and auxiliary 4-6) and none between
+  each 5 V pad and GND. Keep the contact faces clean: the magnets attract steel
+  debris, and a bridge across P5-P6 of the detached base makes it wake-cycle
+  and drain its battery.
 - The host-compiled production policy core and HID map pass 278 direct
   functional checks and 36 boundary cases. The actual QMK adapter passes 81
   host-emulation checks and the actual nRF adapter passes 155, with only their
